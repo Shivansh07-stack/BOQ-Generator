@@ -1,0 +1,94 @@
+# Manual classification and project CAD block dictionary overrides.
+# Rules here ALWAYS win over LLM output.
+# Cryptic project CAD abbreviations and LLM edge misreads are mapped explicitly below,
+# while standard named electrical/plumbing/door items remain classified by the local LLM.
+
+items:
+  - match:
+      block: "S"
+      layer: "0"
+    override:
+      material_name: "Shower Mixer Set & Overhead Rose"
+      category: "Plumbing & Sanitary"
+      spec: "Concealed Single-Lever Bath/Shower Mixer Point (toilet symbol S)"
+      is_material: true
+
+  - match:
+      block: "NAANI TRAPE"
+    override:
+      material_name: "Nahani Trap with Stainless Grating"
+      category: "Plumbing & Sanitary"
+      spec: "100mm dia UPVC Nahani Trap (bathroom waste drain)"
+      is_material: true
+
+  - match:
+      block: "FLOOR TRAPE"
+    override:
+      material_name: "Multi-Floor Trap with Jali Grating"
+      category: "Plumbing & Sanitary"
+      spec: "110mm x 75mm UPVC Multi-Floor Trap"
+      is_material: true
+
+  - match:
+      block: "15PSNK03"
+    override:
+      material_name: "Counter / Pedestal Wash Basin"
+      category: "Plumbing & Sanitary"
+      spec: "Ceramic Wash Basin (~560x610mm / 22x24 in CAD symbol)"
+      is_material: true
+
+  - match:
+      block: "sink12"
+    override:
+      material_name: "Stainless Steel Kitchen Sink with Drainboard"
+      category: "Plumbing & Sanitary"
+      spec: "SS 304 Single Bowl Sink with Drainboard"
+      is_material: true
+
+  - match:
+      block: "wind"
+    override:
+      material_name: "Glazed Sliding Window"
+      category: "Doors & Windows"
+      spec: "W1 Aluminium/UPVC Window (~3'-0\" / 0.91m width)"
+      is_material: true
+
+  - match:
+      block: "regex:^vent2?$"
+    override:
+      material_name: "Toilet Exhaust / Louvered Ventilator"
+      category: "Doors & Windows"
+      spec: "V Aluminium Louvered Ventilator (~2'-0\" / 0.61m width)"
+      is_material: true
+
+  - match:
+      block: "regex:^(\\d+)\\s+Module Switch Box"
+    override:
+      material_name: "Concealed Modular Switchboard Metal Box & Cover Plate"
+      category: "Electrical"
+      spec: ""
+      is_material: true
+
+  - match:
+      block: "Fan Speed Regulator Module"
+    override:
+      material_name: "Modular Fan Step Speed Regulator"
+      category: "Electrical"
+      spec: "2-Module 5-Step Fan Regulator"
+      is_material: true
+
+  - match:
+      block: "regex:^Half-Brick Partition Wall"
+    override:
+      material_name: "Brickwork Half-Brick Partition Wall (~115mm)"
+      category: "Masonry & Walls"
+      spec: "115mm / 125mm Clay Brick Wall (measured centreline)"
+      is_material: true
+
+  - match:
+      block: "regex:^Full-Brick Masonry Wall"
+    override:
+      material_name: "Brickwork Full-Brick Masonry Wall (~230mm)"
+      category: "Masonry & Walls"
+      spec: "230mm / 250mm Clay Brick Wall (measured centreline)"
+      is_material: true

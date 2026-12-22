@@ -1,0 +1,16 @@
+--extra-index-url https://download.pytorch.org/whl/cu126
+ezdxf==1.4.5
+shapely==2.2.0
+pandas==3.1.2
+torch==2.14.1+cu126
+transformers==5.27.1
+bitsandbytes==0.51.0
+accelerate==1.16.0
+pydantic==2.14.4
+rapidfuzz==4.0.1
+openpyxl==3.1.5
+matplotlib==3.11.2
+streamlit==1.69.0
+python-dotenv==1.2.4
+PyYAML==6.0.5
+pytest==9.2.0

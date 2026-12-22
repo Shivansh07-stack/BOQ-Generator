@@ -1,0 +1,19 @@
+# Environments & secrets
+.venv/
+.env
+*.env
+!.env.example
+
+# Caches & bytecode
+__pycache__/
+*.py[cod]
+.pytest_cache/
+cache/
+
+# Editor & temporary backups
+.vscode/
+*.bak
+~$*.xlsx
+
+# Runtime Streamlit upload sandboxes (preserve precomputed sample outputs)
+boq/output/runs/

@@ -1,0 +1,376 @@
+# Project configuration for Automated DWG/DXF -> BOQ pipeline
+# Project-specific mappings belong here or in overrides.yaml (never hardcoded in Python).
+
+input:
+  default_file: "data/input/DD_GOSWAMI_31-01-2026_5494.dwg"
+
+conversion:
+  # Optional explicit path to ODAFileConverter.exe (auto-detected if null)
+  odafc_path: null
+  # Target DXF version when converting DWG via ODA File Converter
+  target_dxf_version: "R2018"
+  audit_on_convert: true
+
+units:
+  # null = read from drawing $INSUNITS; set e.g. "mm", "cm", "m", "in", "ft" if drawing is unitless/wrong
+  expected_unit: null
+  # Tolerance for dimension cross-check (relative difference)
+  dim_check_tolerance: 0.05
+
+# Sheet-first detection and rendering settings
+sheets:
+  min_frame_width: 250.0
+  max_frame_width: 2500.0
+  min_frame_height: 400.0
+  max_frame_height: 2500.0
+  # Title strip can hang below or right of the sheet border polyline
+  title_strip_margin: 150.0
+  entity_snap_margin: 25.0
+  render_dpi: 150
+  show_off_text_layers_in_png:
+    - "TEXT"
+    - "TXT"
+  # Approved single source sheets per floor and item scope (approved with Conditions 1-6).
+  # null means not present in indexed sheets -> logged in Needs Review as "not found in the indexed sheets".
+  approved_sources:
+    basement:
+      electrical: null
+      plumbing: null
+      doors: null
+      windows: null
+      ventilators: null
+    ground_floor:
+      electrical: null
+      plumbing:
+        - sheet_id: "S23"
+          note: "Ground Floor Plan (sanitary fixtures, traps, kitchen sink; legend N/A)"
+      doors:
+        - sheet_id: "S23"
+          include_blocks: ["DOOR 1", "DOOR"]
+          tag_prefixes: ["D", "MD", "FD"]
+      windows:
+        - sheet_id: "S09"
+          include_blocks: ["wind"]
+          cross_check_sheet: "S23"
+          tag_prefixes: ["W"]
+          note: "Windows drawn as blocks on S09 FURNITURE LAYOUT; S23 PLAN uses exploded wall lines + W1 tags"
+      ventilators:
+        - sheet_id: "S09"
+          include_blocks: ["vent", "vent2"]
+          cross_check_sheet: "S23"
+          tag_prefixes: ["V"]
+          note: "Ventilators drawn as blocks on S09 FURNITURE LAYOUT; S23 PLAN uses exploded wall lines + V tags"
+      walls:
+        - sheet_id: "S23"
+          wall_layers: ["0"]
+          note: "Ground Floor paired parallel LINE walls (partial; ANSI32 hatches excluded)"
+      areas:
+        - sheet_id: "S23"
+          area_layers: ["0", "FLOOR"]
+          note: "Check closed room floor boundaries (excludes sheet borders & masonry hatches)"
+    first_floor:
+      electrical:
+        - sheet_id: "S01"
+          parse_switchboards: true
+          note: "First Floor Electrical Ceiling and Wall Plan (no separate First Floor Slab Electrical Plan or 'light' blocks exist in DWG)"
+      plumbing:
+        - sheet_id: "S34"
+          note: "First Floor Furniture Plan + Plumbing Shaft (excludes SANITARY LEGEND:- box)"
+      doors:
+        - sheet_id: "S33"
+          include_blocks: ["DOOR 1", "DOOR"]
+          tag_prefixes: ["D", "MD", "FD"]
+      windows:
+        - sheet_id: "S33"
+          include_blocks: ["wind"]
+          tag_prefixes: ["W"]
+      ventilators:
+        - sheet_id: "S33"
+          include_blocks: ["vent", "vent2"]
+          tag_prefixes: ["V"]
+      walls:
+        - sheet_id: "S33"
+          wall_layers: ["0"]
+          note: "First Floor Brick Work Plan paired parallel LINE walls"
+      areas:
+        - sheet_id: "S33"
+          area_layers: ["0", "FLOOR"]
+    second_floor:
+      electrical:
+        - sheet_id: "S20"
+          exclude_blocks: ["FAN", "light"]
+          parse_switchboards: true
+          note: "Wall/cove lights (LINGHT) and switchboards (SB); FAN/light intentionally excluded from S20"
+        - sheet_id: "S31"
+          include_blocks: ["FAN", "light"]
+          parse_switchboards: false
+          note: "Second Floor Slab Electrical Plan restricted to FAN and light only (overlay vs S20: 0 coincident points)"
+      plumbing:
+        - sheet_id: "S45"
+      doors:
+        - sheet_id: "S44"
+          include_blocks: ["DOOR 1", "DOOR"]
+          tag_prefixes: ["D", "MD", "FD"]
+      windows:
+        - sheet_id: "S44"
+          include_blocks: ["wind"]
+          tag_prefixes: ["W"]
+      ventilators:
+        - sheet_id: "S44"
+          include_blocks: ["vent", "vent2"]
+          tag_prefixes: ["V"]
+      walls:
+        - sheet_id: "S44"
+          wall_layers: ["0"]
+          note: "Second Floor Brick Work Plan paired parallel LINE walls"
+      areas:
+        - sheet_id: "S44"
+          area_layers: ["0", "FLOOR"]
+    third_floor:
+      electrical:
+        - sheet_id: "S21"
+          exclude_blocks: ["FAN", "light"]
+          parse_switchboards: true
+          note: "Wall/cove lights (LINGHT) and switchboards (SB); FAN/light intentionally excluded from S21"
+        - sheet_id: "S32"
+          include_blocks: ["FAN", "light"]
+          parse_switchboards: false
+          note: "Third Floor Slab Electrical Plan restricted to FAN and light only (overlay vs S21: 0 coincident points)"
+      plumbing:
+        - sheet_id: "S54"
+      doors:
+        - sheet_id: "S53"
+          include_blocks: ["DOOR 1", "DOOR"]
+          tag_prefixes: ["D", "MD", "FD"]
+      windows:
+        - sheet_id: "S53"
+          include_blocks: ["wind"]
+          tag_prefixes: ["W"]
+      ventilators:
+        - sheet_id: "S53"
+          include_blocks: ["vent", "vent2"]
+          tag_prefixes: ["V"]
+      walls:
+        - sheet_id: "S53"
+          wall_layers: ["0"]
+          note: "Third Floor Brick Work Plan paired parallel LINE walls"
+      areas:
+        - sheet_id: "S53"
+          area_layers: ["0", "FLOOR"]
+
+  floor_display_names:
+    basement: "Basement"
+    ground_floor: "Ground Floor"
+    first_floor: "First Floor"
+    second_floor: "Second Floor"
+    third_floor: "Third Floor"
+
+# Layer & extraction rules (project-specific mappings live here, never hardcoded in Python)
+layers:
+  include_patterns: []
+  exclude_patterns: []
+  annotation_patterns:
+    - "DIM"
+    - "TEXT"
+    - "NOTE"
+    - "ANNO"
+    - "TITLE"
+    - "BORDER"
+    - "DEFPOINTS"
+    - "GRID"
+    - "TAG"
+    - "PDF_TEXT"
+  context_text_layers:
+    - "TEXT"
+    - "TXT"
+    - "PDF_TEXT"
+  exploded_geometry_layers:
+    - "PDF_GEOMETRY"
+    - "PDF_SOLID FILLS"
+    - "PDF6_"
+  exploded_plumbing_layer_prefixes:
+    - "PDF6_-CG-P-"
+  ignore_frozen_layers: true
+  ignore_off_layers: true
+
+extraction:
+  title_blocks:
+    - "logo"
+    - "A$C6670421E"
+  grid_blocks:
+    - "AAA"
+    - "GRID"
+  tag_blocks:
+    - "door tag 50"
+  furniture_context_blocks:
+    - "BAD"
+    - "BED2"
+    - "T.V"
+    - "vftgyuio"
+    - "A$C43384E46"
+    - "Kitchen_as_13"
+    - "zsdfb"
+    - "27"
+    - "CHAIR6"
+  legend_headings:
+    - "SANITARY LEGEND"
+    - "ELECTRICAL LEGEND"
+    - "LEGEND"
+  legend_symbol_blocks:
+    - "A$C133283c4"
+    - "WP"
+    - "V.P"
+    - "R.W.P"
+    - "B.D.P"
+    - "DWS"
+    - "FWS"
+    - "HWS"
+    - "FWR"
+    - "HWR"
+  slot_block_allowlist:
+    electrical:
+      - "LINGHT"
+      - "LIGHT"
+      - "light"
+      - "FAN"
+      - "SB1"
+      - "SB1-1"
+      - "SB2"
+      - "SB2-2"
+      - "SB3"
+      - "SB4"
+      - "SB5"
+      - "SB6"
+      - "SB7"
+      - "SB8"
+    plumbing:
+      - "FLOOR TRAPE"
+      - "NAANI TRAPE"
+      - "W.C"
+      - "WC"
+      - "WASH BASIN"
+      - "S"
+      - "15PSNK03"
+      - "sink12"
+    doors:
+      - "DOOR 1"
+      - "DOOR"
+    windows:
+      - "wind"
+    ventilators:
+      - "vent"
+      - "vent2"
+  switchboard_callouts:
+    enabled: true
+    block_prefixes: ["SB"]
+    header_regex: '^SB\d+'
+    msb_regex: '^(\d+)\s*MSB$'
+    rating_header_regex: '^\d+\s*Amp\s*/\s*s$'
+    item_regex: '^(Switch|Socket)\b.*'
+    cluster_max_dx: 16.0
+    cluster_max_dy_below: 36.0
+    legend_stop_words:
+      - "QUANTITY"
+      - "DESCRIPTION"
+      - "DESCRIBTION"
+      - "S.NO"
+    legend_label: "ELECTRICAL LEGEND (SB1-SB8 modular boxes)"
+    canonical_aliases:
+      - pattern: '(?:agjes|exhaust)'
+        label: "5A Modular Switch (Exhaust Fan)"
+        spec: "5A 1-Way Switch"
+  nearby_text_ignore_patterns:
+    - "OTHER PROPERTY"
+    - "MR."
+    - "GOSWAMI"
+  overlay_checks:
+    - base_sheet_id: "S20"
+      overlay_sheet_id: "S31"
+      anchor_block: "LINGHT"
+      target_block: "light"
+      base_compare_block: "LINGHT"
+    - base_sheet_id: "S21"
+      overlay_sheet_id: "S32"
+      anchor_block: "LINGHT"
+      target_block: "light"
+      base_compare_block: "LINGHT"
+  openings_cross_check:
+    tag_block_names: ["door tag 50"]
+    max_door_tag_distance_in: 25.0
+    door_tag_prefixes: ["D", "MD", "FD"]
+    window_tag_prefixes: ["W"]
+    ventilator_tag_prefixes: ["V"]
+  expected_absent_items:
+    - floor: "first_floor"
+      slot: "electrical_ceiling_downlights"
+      description: "First Floor Ceiling Slab Downlights (light) / First Floor Slab Electrical Plan"
+      reason: "not found in the indexed sheets (S01 combines wall/fan/cove only; no First Floor Slab Electrical Plan exists)"
+  units:
+    expected_insunits: 1
+    unit_name: "Inches"
+    to_meters: 0.0254
+    dimstyle_expected_dimlunit: 4
+    min_door_width_in: 18.0
+    max_door_width_in: 60.0
+    min_room_dim_in: 30.0
+  excluded_scopes:
+    - name: "Reinforcement Steel (Rebar)"
+      reason: "Excluded from current prototype scope (beam/slab rebar callouts require specialized BBS parser)"
+    - name: "Pipes and Electrical Wiring Linear Lengths"
+      reason: "not measured: exploded geometry"
+    - name: "Floor Carpet Areas (Slab / Room Finishes)"
+      reason: "not measured: no closed room/floor-finish polylines (sheet border insets & masonry ANSI32/ANSI37 hatches excluded)"
+  sheet_index_rules:
+    project_boilerplate_keywords:
+      - "GOSWAMI"
+      - "GWALIOR"
+      - "COMMERCIAL"
+    noise_blocks:
+      - "logo"
+      - "A$C6670421E"
+      - "AAA"
+      - "GRID"
+    electrical_blocks: ["LINGHT", "LIGHT", "SB1", "SB2", "SB3", "SB5", "FAN"]
+    plumbing_layer_prefixes: ["PDF6_-CG-P-"]
+    furniture_blocks: ["BED2", "BAD", "CHAIR6", "Kitchen_as_13"]
+    door_blocks: ["DOOR 1", "DOOR", "W.C", "WASH BASIN"]
+    electrical_headings: ["ELECTRICAL LEGEND"]
+    plumbing_headings: ["SANITARY LEGEND", "PLUMBING SHAFT"]
+    furniture_sheet_code_prefixes: ["P-"]
+    section_headings: ["SECTION-", "SECTION SB"]
+
+geometry:
+  # Parallel wall/duct pairing tolerances (in drawing meters after unit conversion)
+  wall_min_thickness_m: 0.09
+  wall_max_thickness_m: 0.30
+  wall_angle_tolerance_deg: 2.0
+  # Duplicate geometry tolerance (in meters)
+  duplicate_tolerance_m: 0.005
+  # Default heights/thicknesses for volume calculation (empty until needed)
+  heights_m: {}
+
+llm:
+  provider: "huggingface_local"
+  model: "Qwen/Qwen3-4B"
+  fallback_model: "Qwen/Qwen2.5-1.5B-Instruct"
+  load_in_4bit: true
+  bnb_4bit_quant_type: "nf4"
+  bnb_4bit_use_double_quant: true
+  # "auto" tests float16 first on GTX 16xx and switches to float32 if NaN/garbled
+  compute_dtype: "auto"
+  enable_thinking: false
+  do_sample: false
+  max_new_tokens: 180
+  max_retries: 1
+  require_cuda: true
+  review_confidence_threshold: 0.7
+
+pricing:
+  rate_master_path: "data/rate_master.xlsx"
+  fuzzy_match_threshold: 75
+
+output:
+  dir: "output"
+  profile_path: "output/profile.md"
+  boq_excel_path: "output/boq.xlsx"
+  cache_dir: "cache"
