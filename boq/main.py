@@ -27,8 +27,8 @@ def run_step1_convert_and_profile(
     skip_profile_if_exists: bool = False,
 ) -> tuple[Path, Path]:
     """Step 1: Convert DWG -> DXF via ODA File Converter and generate output/profile.md."""
-    from convert import convert_dwg_to_dxf
-    from profile_dwg import write_profile_report
+    from cad.convert import convert_dwg_to_dxf
+    from cad.profile_dwg import write_profile_report
     conv_cfg = config.get("conversion", {})
     out_cfg = config.get("output", {})
     resolved_out_dir = Path(output_dir or out_cfg.get("dir", "output"))
@@ -84,8 +84,8 @@ def run_steps2_and_3_index(
 ) -> Path:
     """Steps 2 & 3: Detect sheets, assign entities, render PNGs, and build output/sheet_index.xlsx."""
     import ezdxf
-    from sheet_index import build_sheet_index, export_sheet_index_excel
-    from sheets import (
+    from cad.sheet_index import build_sheet_index, export_sheet_index_excel
+    from cad.sheets import (
         assign_entities_to_sheets,
         detect_sheets,
         render_sheets_to_png,
@@ -158,9 +158,9 @@ def run_step4_extract_and_measure(
     import json
     import ezdxf
     from openpyxl import load_workbook
-    from extract import extract_approved_sheets
+    from cad.extract import extract_approved_sheets
     from measure import measure_approved_sheets
-    from sheets import assign_entities_to_sheets, detect_sheets
+    from cad.sheets import assign_entities_to_sheets, detect_sheets
 
     out_dir = Path(output_dir or dxf_path.parent)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -236,7 +236,7 @@ def run_step5_classify(
     import subprocess
     import sys
     from types import SimpleNamespace
-    from classify import ClassifiedItemRecord, _render_symbol_crop
+    from llm.classify import ClassifiedItemRecord, _render_symbol_crop
     import re as _re
 
     out_dir = Path(output_dir or (Path(dxf_path).parent if dxf_path else config.get("output", {}).get("dir", "output")))
@@ -245,23 +245,23 @@ def run_step5_classify(
         raise FileNotFoundError(f"Measurements JSON not found at {meas_path}. Run --step measure first.")
 
     out_cls = out_dir / "classified.json"
-    worker_script = Path(__file__).resolve().parent / "classify.py"
     cmd = [
         sys.executable,
         "-u",
-        str(worker_script),
+        "-m",
+        "llm.classify",
         "--config",
-        str(config_path),
+        str(Path(config_path).resolve()),
         "--overrides",
-        str(overrides_path),
+        str(Path(overrides_path).resolve()),
         "--output-dir",
-        str(out_dir),
+        str(out_dir.resolve()),
         "--batch-in",
-        str(meas_path),
+        str(meas_path.resolve()),
         "--batch-out",
-        str(out_cls),
+        str(out_cls.resolve()),
     ]
-    subprocess.run(cmd, check=True)
+    subprocess.run(cmd, cwd=str(Path(__file__).resolve().parent), check=True)
 
     meas_data = json.loads(meas_path.read_text(encoding="utf-8"))
     item_objs = [SimpleNamespace(**row) for row in meas_data.get("items", [])]
@@ -317,9 +317,9 @@ def run_step6_price_and_export(
     """Step 4 (Price & Export): Price classified items and write output/boq.xlsx."""
     import json
     from types import SimpleNamespace
-    from classify import ClassifiedItemRecord
-    from excel import export_boq_workbook
-    from pricing import ensure_sample_rate_master, price_items
+    from llm.classify import ClassifiedItemRecord
+    from export.excel import export_boq_workbook
+    from export.pricing import ensure_sample_rate_master, price_items
 
     out_dir = Path(output_dir or Path(dxf_path).parent)
     meas_path = out_dir / "measurements.json"
@@ -385,7 +385,7 @@ def run_step6_price_and_export(
     missing_marked = any(not (marked_dir / f"{sid}_marked.png").is_file() for sid in active_sids)
     if (not skip_render or missing_marked) and Path(dxf_path).is_file():
         import ezdxf
-        from sheets import assign_entities_to_sheets, detect_sheets, render_marked_up_sheets
+        from cad.sheets import assign_entities_to_sheets, detect_sheets, render_marked_up_sheets
 
         doc = ezdxf.readfile(str(dxf_path))
         scfg = config.get("sheets", {})
@@ -408,7 +408,7 @@ def run_step6_price_and_export(
         )
         print(f"[BOQ] Rendered {len(mk)} marked-up PNGs to: {marked_dir}")
 
-    from validate import validate_boq_workbook
+    from export.validate import validate_boq_workbook
 
     val = validate_boq_workbook(saved, meas_path)
     failed = [n for n, ok, _ in val.checks if not ok]

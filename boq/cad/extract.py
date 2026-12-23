@@ -13,8 +13,8 @@ from typing import Any
 
 from ezdxf.math import Matrix44, Vec3
 
-from context import SheetContext, collect_sheet_context, entity_plain_text
-from sheets import SheetAssignmentResult, SheetRegion, _compute_block_local_centers, entity_world_point
+from .context import SheetContext, collect_sheet_context, entity_plain_text
+from .sheets import SheetAssignmentResult, SheetRegion, _compute_block_local_centers, entity_world_point
 
 
 @dataclass

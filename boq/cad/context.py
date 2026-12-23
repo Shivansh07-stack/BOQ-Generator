@@ -8,7 +8,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any, Iterable
 
-from sheets import SheetRegion, _compute_block_local_centers, entity_world_point
+from .sheets import SheetRegion, _compute_block_local_centers, entity_world_point
 
 
 _MTEXT_GROUP_RE = re.compile(r"\\(?:f|F|H|W|Q|T|C|p|A)[^;]*;")

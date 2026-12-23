@@ -14,7 +14,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
-from sheets import SheetAssignmentResult, SheetRegion, _clean_text
+from .sheets import SheetAssignmentResult, SheetRegion, _clean_text
 
 
 BOILERPLATE_TITLE_STRINGS = {

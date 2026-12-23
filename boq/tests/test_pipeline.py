@@ -19,16 +19,16 @@ import ezdxf
 from openpyxl import Workbook, load_workbook
 import pytest
 
-from classify import (
+from llm.classify import (
     ClassificationResult,
     LoadedLocalLLM,
     _build_classification_prompts,
     classify_measured_items,
     classify_single_item,
 )
-from context import collect_sheet_context
-from excel import export_boq_workbook
-from extract import extract_approved_sheets, resolve_anonymous_block
+from cad.context import collect_sheet_context
+from export.excel import export_boq_workbook
+from cad.extract import extract_approved_sheets, resolve_anonymous_block
 from measure import (
     UnitVerificationError,
     check_overlay_coincidence,
@@ -39,10 +39,10 @@ from measure import (
     parse_switchboard_callouts,
     polyline_length,
 )
-from pricing import price_items
-from sheet_index import build_sheet_index
-from sheets import assign_entities_to_sheets, detect_sheets
-from validate import sample_traceability_rows, validate_boq_workbook
+from export.pricing import price_items
+from cad.sheet_index import build_sheet_index
+from cad.sheets import assign_entities_to_sheets, detect_sheets
+from export.validate import sample_traceability_rows, validate_boq_workbook
 
 
 def _make_fake_llm(responses_by_substring: dict[str, str], fail_once_on: str = "") -> LoadedLocalLLM:
