@@ -46,6 +46,7 @@ def validate_boq_workbook(
         subtotal_rows: list[int] = []
         total_rows: list[int] = []
         bad_formulas: list[str] = []
+        bad_mixed_qty: list[str] = []
         empty_data_cells: list[str] = []
         sample_rate_rows = 0
         unpriced_rows = 0
@@ -71,14 +72,23 @@ def validate_boq_workbook(
                 amt_val = ws.cell(row=r, column=12).value
                 if not (isinstance(amt_val, str) and amt_val.startswith("=SUMIF(")):
                     bad_formulas.append(f"Subtotal L{r}={amt_val!r}")
+                qty_val = ws.cell(row=r, column=9).value
+                unit_val = str(ws.cell(row=r, column=10).value or "")
+                if unit_val == "Mixed" and (isinstance(qty_val, (int, float)) or (isinstance(qty_val, str) and qty_val.startswith("="))):
+                    bad_mixed_qty.append(f"Subtotal I{r}={qty_val!r} with Unit=Mixed")
             elif sr == "TOTAL":
                 total_rows.append(r)
                 amt_val = ws.cell(row=r, column=12).value
                 if not (isinstance(amt_val, str) and amt_val.startswith("=SUM(")):
                     bad_formulas.append(f"Total L{r}={amt_val!r}")
+                qty_val = ws.cell(row=r, column=9).value
+                unit_val = str(ws.cell(row=r, column=10).value or "")
+                if unit_val == "Mixed" and (isinstance(qty_val, (int, float)) or (isinstance(qty_val, str) and qty_val.startswith("="))):
+                    bad_mixed_qty.append(f"Total I{r}={qty_val!r} with Unit=Mixed")
 
         checks.append(("BOQ line rows > 0", len(line_rows) > 0, f"{len(line_rows)} rows ({sample_rate_rows} SAMPLE RATE, {unpriced_rows} unpriced)"))
         checks.append(("Live Excel formulas on Amount/Subtotals/Total", not bad_formulas and bool(subtotal_rows) and bool(total_rows), f"subtotals={len(subtotal_rows)}, total={len(total_rows)}, errors={bad_formulas[:5]}"))
+        checks.append(("No mixed-unit total quantity", not bad_mixed_qty, f"violations={bad_mixed_qty[:5]}"))
         checks.append(("Zero silently empty BOQ data cells", not empty_data_cells, f"empty_cells={empty_data_cells[:8]}"))
 
     if "Needs Review" in wb.sheetnames:

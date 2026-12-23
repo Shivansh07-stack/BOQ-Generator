@@ -84,14 +84,18 @@ sheets:
         - sheet_id: "S33"
           include_blocks: ["wind"]
           tag_prefixes: ["W"]
+          allow_tag_fallback: true
+          note: "Windows drawn as wall linework + W/W1 tags (0 blocks on S33 -> counted from unique tags; tag-based, verify)"
       ventilators:
         - sheet_id: "S33"
           include_blocks: ["vent", "vent2"]
           tag_prefixes: ["V"]
+          allow_tag_fallback: true
+          note: "Ventilators drawn as wall linework + V tags (0 blocks on S33 -> counted from unique tags; tag-based, verify)"
       walls:
         - sheet_id: "S33"
           wall_layers: ["0"]
-          note: "First Floor Brick Work Plan paired parallel LINE walls"
+          note: "First Floor Brick Work Plan paired parallel LINE walls (partial)"
       areas:
         - sheet_id: "S33"
           area_layers: ["0", "FLOOR"]
@@ -115,14 +119,18 @@ sheets:
         - sheet_id: "S44"
           include_blocks: ["wind"]
           tag_prefixes: ["W"]
+          allow_tag_fallback: true
+          note: "Windows drawn as wall linework + W/W1 tags (0 blocks on S44 -> counted from unique tags; tag-based, verify)"
       ventilators:
         - sheet_id: "S44"
           include_blocks: ["vent", "vent2"]
           tag_prefixes: ["V"]
+          allow_tag_fallback: true
+          note: "Ventilators drawn as wall linework + V tags (0 blocks on S44 -> counted from unique tags; tag-based, verify)"
       walls:
         - sheet_id: "S44"
           wall_layers: ["0"]
-          note: "Second Floor Brick Work Plan paired parallel LINE walls"
+          note: "Second Floor Brick Work Plan paired parallel LINE walls (partial)"
       areas:
         - sheet_id: "S44"
           area_layers: ["0", "FLOOR"]
@@ -146,14 +154,18 @@ sheets:
         - sheet_id: "S53"
           include_blocks: ["wind"]
           tag_prefixes: ["W"]
+          allow_tag_fallback: true
+          note: "Windows drawn as wall linework + W/W1 tags (0 blocks on S53 -> counted from unique tags; tag-based, verify)"
       ventilators:
         - sheet_id: "S53"
           include_blocks: ["vent", "vent2"]
           tag_prefixes: ["V"]
+          allow_tag_fallback: true
+          note: "Ventilators drawn as wall linework + V tags (0 blocks on S53 -> counted from unique tags; tag-based, verify)"
       walls:
         - sheet_id: "S53"
           wall_layers: ["0"]
-          note: "Third Floor Brick Work Plan paired parallel LINE walls"
+          note: "Third Floor Brick Work Plan paired parallel LINE walls (partial)"
       areas:
         - sheet_id: "S53"
           area_layers: ["0", "FLOOR"]
@@ -210,8 +222,10 @@ extraction:
     - "A$C43384E46"
     - "Kitchen_as_13"
     - "zsdfb"
-    - "27"
     - "CHAIR6"
+  block_aliases:
+    plumbing:
+      "27": "S"
   legend_headings:
     - "SANITARY LEGEND"
     - "ELECTRICAL LEGEND"

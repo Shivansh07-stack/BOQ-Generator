@@ -74,7 +74,8 @@ DWG ──▶ ODA File Converter ──▶ DXF + profile.md
      - `S33` (First Floor): `21` pairs (`42` handles) = `3` Full-Brick (`3.81 m`, `avg 169mm / ~6.7 in`) + `18` Half-Brick (`45.76 m`, `avg 123mm / ~4.8 in`) = `49.57 m`, `15` hatches excluded.
      - `S44` (Second Floor): `24` pairs (`48` handles) = `5` Full-Brick (`5.16 m`) + `19` Half-Brick (`49.60 m`) = `54.76 m`, `10` hatches excluded.
      - `S53` (Third Floor): `23` pairs (`46` handles) = `5` Full-Brick (`5.16 m`) + `18` Half-Brick (`45.59 m`) = `50.75 m`, `10` hatches excluded.
-   - Each floor emits a `Brickwork Wall Coverage Caveat` row in `Needs Review` noting that disjoint `ANSI32`/`ANSI37` masonry hatches are excluded to prevent double counting.
+   - All `7` wall rows are marked **`partial`**, and the `3` `~230mm` / Full-Brick rows (`S33`: `3.81 m`, `S44`: `5.16 m`, `S53`: `5.16 m`) are relabelled **`"thickness uncertain (avg 169mm)"`**: along the `10-in` (`254 mm`) bottom front exterior wall, the `W` (`84.00"`) and `V` (`24.00"`) window/ventilator openings contain 2 intermediate parallel glazing/mullion lines spaced at thirds (`10 / 3 = 3.3333 in` < `3.54 in` `min_thick_in`), causing adjacent faces/glazing lines to skip one step and pair at `2 x 3.3333 = 6.6667 in` (`169.33 mm > 6.5 in` bucket cutoff), while differing segment lengths (`259.97"`, `172.10"`, `84.00"`, `24.00"`) bypassed the equal-length `>= 3` repeating-series guard.
+   - Each floor emits a `Brickwork Wall Coverage Caveat` row in `Needs Review` noting that disjoint `ANSI32`/`ANSI37` masonry hatches are excluded to prevent double counting (and noting the `169mm` finding on `S33`, `S44`, `S53`).
 8. **Floor Carpet Area Measurement (`measure_floor_areas`)**:
    - Uses `closed_polylines_area_minus_holes` (Shapely containment parity) to compute net room/slab areas minus enclosed shafts/voids (`m²`).
    - Excludes sheet border insets (`w >= 0.78 * sheet_w` or `h >= 0.78 * sheet_h`), small non-room standalone boxes (`< 2.0 m²` or `< 25.0 m²` on generic layer `0`), and `ANSI32`/`ANSI37`/`AR-CONC` masonry/concrete hatches.
@@ -125,7 +126,7 @@ Pinned in `requirements.txt` (verified with `pip check` -> `No broken requiremen
     - Example 2 (Electrical): `block: "CLG_LAMP"`, `nearby_text: "Bedroom Switch (CL) Ceiling Light"` -> `"Ceiling Light Fixture"`
   - Standalone smoke test (`classify.py --test`) uses a generic probe item (`"id": "ELEC-CLG-01"`, `"block": "CLG_LAMP"`) and returns valid JSON (`is_material: true`, `confidence: 0.95`).
 - **Deterministic Post-Controls**:
-  - Unique items are deduplicated across floors (`38` unique keys across `106` BOQ rows); `overrides.yaml` always takes precedence (`45` override rows, `61` cached LLM rows).
+  - Unique items are deduplicated across floors (`42` unique keys across `115` BOQ rows); `overrides.yaml` always takes precedence (`54` override rows, `61` cached LLM rows).
   - Confidence `< 0.7`, empty evidence, discipline/category mismatches, or non-material flags route automatically to `Needs Review` with sheet PNG paths.
 
 ---
@@ -172,7 +173,7 @@ Pinned in `requirements.txt` (verified with `pip check` -> `No broken requiremen
 14. **How does `pricing.py` avoid matching a `16A Socket` to a `5A Socket` or `8 Module` box to a `2 Module` box?**  
     `_specs_compatible` extracts electrical amp ratings (`16A`, `5A/6A`), module counts (`2..12 Module`), and door widths/tags, rejecting incompatible pairs before scoring punctuation-normalized fuzzy similarity (`rapidfuzz`).
 15. **How do Excel formulas avoid `#VALUE!` on unpriced items, and how do you prove nothing was silently dropped?**  
-    Unpriced `Price (INR)` cells explicitly say `"Not priced (rate not found)"` while `Amount (INR)` uses `=IF(ISNUMBER(K2),I2*K2,"Unpriced (no rate)")` and category subtotals use `=SUMIF(...)`. Every top-level modelspace entity on all `13` active sheets is tracked in mutually exclusive sets (`counted` > `annotation` > `excluded`), achieving `unaccounted_count = 0` across all `13` sheets (`validate.py`: `9/9 PASS`).
+    Unpriced `Price (INR)` cells explicitly say `"Not priced (rate not found)"` while `Amount (INR)` uses `=IF(ISNUMBER(K2),I2*K2,"Unpriced (no rate)")` and category subtotals use `=SUMIF(...)`. Every top-level modelspace entity on all `13` active sheets is tracked in mutually exclusive sets (`counted` > `annotation` > `excluded`), achieving `unaccounted_count = 0` across all `13` sheets (`validate.py`: `10/10 PASS`).
 
 ---
 
@@ -180,8 +181,8 @@ Pinned in `requirements.txt` (verified with `pip check` -> `No broken requiremen
 
 - **0:00–0:35 (Problem & Profile)**: Show `data/input/DD_GOSWAMI_31-01-2026_5494.dwg` and `output/profile.md`. Explain the Core Rule (*code measures, local LLM classifies, rate master prices*) and why global DXF counts fail (80 sheets in Modelspace, `$INSUNITS = 1` Inches).
 - **0:35–1:10 (Sheet Index, Config & Visual Overlays)**: Open `output/sheet_index.xlsx`, `config.yaml`, and one marked PNG (`output/marked/S23_marked.png` or `S33_marked.png`). Highlight `approved_sources`, `S31/S32` `FAN+light`-only rule, `S34` legend exclusion, and how `S23_marked.png` highlights true walls in amber while ignoring the diagonal Reception ramp lines.
-- **1:10–2:05 (Live CLI, Local GPU & Audit Run)**: Run `.\.venv\Scripts\python.exe -m pytest -v` (`16 passed in ~10s`), `.\.venv\Scripts\python.exe classify.py --test` (GTX 1650 `~1.13 GiB` peak VRAM, `Qwen/Qwen2.5-1.5B-Instruct`, `"Ceiling Light Fixture"`, `is_material: true`), and `.\.venv\Scripts\python.exe validate.py` (`9/9 PASS`, `106` BOQ rows, `13/13` sheets `unaccounted=0`).
-- **2:05–3:00 (Excel Output & Streamlit Walkthrough)**: Open `output/boq.xlsx` showing `BOQ` (`106` rows, live `=IF`/`=SUMIF`/`=SUM` formulas, `Grand Total = INR 2,379,815.00` excluding `3` unpriced `Speaker Switch` rows), `Needs Review` (`47` rows: missing sheets, exploded geometry, wall caveats, floor-area caveats, `S33` `D2` mismatch), and `Traceability` (`106` handle-linked rows). Finish by launching `streamlit run app.py` and clicking through `Bill of quantities`, `Needs review`, `Traceability and run info`, and `Marked sheet previews`.
+- **1:10–2:05 (Live CLI, Local GPU & Audit Run)**: Run `.\.venv\Scripts\python.exe -m pytest -v` (`18 passed in ~11s`), `.\.venv\Scripts\python.exe classify.py --test` (GTX 1650 `~1.13 GiB` peak VRAM, `Qwen/Qwen2.5-1.5B-Instruct`, `"Ceiling Light Fixture"`, `is_material: true`), and `.\.venv\Scripts\python.exe validate.py` (`10/10 PASS`, `115` BOQ rows, `13/13` sheets `unaccounted=0`).
+- **2:05–3:00 (Excel Output & Streamlit Walkthrough)**: Open `output/boq.xlsx` showing `BOQ` (`115` rows, live `=IF`/`=SUMIF`/`=SUM` formulas, `Total Qty = N/A (Mixed units)`, `Grand Total = INR 2,692,115.00` excluding `3` unpriced `Speaker Switch` rows), `Needs Review` (`168` rows: missing sheets, exploded geometry, wall caveats including `169mm` note, floor-area caveats, `S33` `D2` mismatch, `121` uncounted-block summaries), and `Traceability` (`115` handle-linked rows). Finish by launching `streamlit run app.py` and clicking through `Bill of quantities`, `Needs review`, `Traceability and run info`, and `Marked sheet previews`.
 
 ---
 
@@ -189,8 +190,8 @@ Pinned in `requirements.txt` (verified with `pip check` -> `No broken requiremen
 
 | Check / Command | Verified Result |
 |---|---|
-| `.\.venv\Scripts\python.exe -m pytest -v` | `16 passed in 9.76s` (`tests/test_pipeline.py`) |
-| `.\.venv\Scripts\python.exe classify.py --test` | `Qwen/Qwen2.5-1.5B-Instruct` (`float16`, GTX 1650), `1118.6 MiB` alloc / `1125.1 MiB` peak, valid JSON `is_material=true` |
-| `.\.venv\Scripts\python.exe validate.py` | `PASS` (`9/9` checks): `106` BOQ rows (`103` `SAMPLE RATE`, `3` unpriced), `47` Needs Review, `106` Traceability, `13/13` `unaccounted=0` |
-| Excel COM `CalculateFullRebuild()` | `0` formula errors; Doors `INR 901,900.00`, Electrical `INR 483,505.00`, Masonry `INR 371,430.00`, Plumbing `INR 622,980.00`, Grand Total **`INR 2,379,815.00`** |
+| `.\.venv\Scripts\python.exe -m pytest -v` | `18 passed in 10.78s` (`tests/test_pipeline.py`) |
+| `.\.venv\Scripts\python.exe classify.py --test` | `Qwen/Qwen2.5-1.5B-Instruct` (`float16`, GTX 1650), `1118.6 MiB` alloc / `1125.1 MiB` peak, valid JSON `is_material=true` *(baseline probe)* |
+| `.\.venv\Scripts\python.exe validate.py` | `PASS` (`10/10` checks): `115` BOQ rows (`112` `SAMPLE RATE`, `3` unpriced), `168` Needs Review, `115` Traceability, `13/13` `unaccounted=0`, no mixed-unit total qty |
+| Excel COM `CalculateFullRebuild()` | `0` formula errors; Doors `INR 1,202,600.00`, Electrical `INR 483,505.00`, Masonry `INR 371,430.00`, Plumbing `INR 634,580.00`, Grand Total **`INR 2,692,115.00`** (`Qty: N/A (Mixed units)`) |
 | `.\.venv\Scripts\python.exe -m pip check` | `No broken requirements found.` |

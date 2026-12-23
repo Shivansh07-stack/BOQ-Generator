@@ -172,16 +172,24 @@ def export_boq_workbook(
     sub_first = summary_start + 1
     cur_r = sub_first
     for cat in categories_seen:
+        cat_units = {_ne(r.unit) for r in priced_rows if r.category == cat}
+        if len(cat_units) == 1:
+            cat_unit = next(iter(cat_units))
+            cat_qty_val: Any = f'=SUMIF($D$2:$D${last_item_row},D{cur_r},$I$2:$I${last_item_row})'
+        else:
+            cat_unit = "Mixed"
+            cat_qty_val = "N/A (Mixed units)"
+
         ws_boq.cell(row=cur_r, column=1, value="SUBTOTAL")
         ws_boq.cell(row=cur_r, column=2, value="All Floors")
         ws_boq.cell(row=cur_r, column=3, value="All Sheets")
         ws_boq.cell(row=cur_r, column=4, value=cat)
         ws_boq.cell(row=cur_r, column=5, value=f"{cat} Category Subtotal (live SUMIF)")
         ws_boq.cell(row=cur_r, column=6, value="Category Summary")
-        ws_boq.cell(row=cur_r, column=7, value="Various")
+        ws_boq.cell(row=cur_r, column=7, value="Various (Assumed / Sample)")
         ws_boq.cell(row=cur_r, column=8, value="Live Excel SUMIF over BOQ line rows")
-        ws_boq.cell(row=cur_r, column=9, value=f'=SUMIF($D$2:$D${last_item_row},D{cur_r},$I$2:$I${last_item_row})')
-        ws_boq.cell(row=cur_r, column=10, value="Mixed")
+        ws_boq.cell(row=cur_r, column=9, value=cat_qty_val)
+        ws_boq.cell(row=cur_r, column=10, value=cat_unit)
         ws_boq.cell(row=cur_r, column=11, value="N/A (Subtotal)")
         ws_boq.cell(row=cur_r, column=12, value=f'=SUMIF($D$2:$D${last_item_row},D{cur_r},$L$2:$L${last_item_row})')
         ws_boq.cell(row=cur_r, column=13, value=f'=COUNTIFS($D$2:$D${last_item_row},D{cur_r},$M$2:$M${last_item_row},"Not found")')
@@ -190,18 +198,26 @@ def export_boq_workbook(
             c = ws_boq.cell(row=cur_r, column=col)
             c.font = Font(bold=True)
             c.border = _THIN_BORDER
-        ws_boq.cell(row=cur_r, column=9).number_format = "#,##0.##"
+        if cat_unit != "Mixed":
+            ws_boq.cell(row=cur_r, column=9).number_format = "#,##0.##"
         ws_boq.cell(row=cur_r, column=12).number_format = "#,##0.00"
         ws_boq.cell(row=cur_r, column=13).number_format = "0"
         cur_r += 1
     sub_last = max(sub_first, cur_r - 1)
 
-    # Grand Total row
+    # Grand Total row (never sum incompatible units into a meaningless Total Qty)
     gt_row = cur_r
+    all_units = {_ne(r.unit) for r in priced_rows}
+    if len(all_units) == 1:
+        gt_unit = next(iter(all_units))
+        gt_qty_val: Any = f"=SUM(I{sub_first}:I{sub_last})"
+    else:
+        gt_unit = "Mixed"
+        gt_qty_val = "N/A (Mixed units)"
     excl_note = (
-        f"Excludes {unpriced_count} unpriced row(s) ('Not found'); invented prices are marked SAMPLE RATE"
+        f"Excludes {unpriced_count} unpriced row(s) ('Not found'); brand, rate, and availability are sample/assumed"
         if unpriced_count
-        else "Excludes 0 unpriced rows (all measured items matched); invented prices are marked SAMPLE RATE"
+        else "Excludes 0 unpriced rows (all measured items matched); brand, rate, and availability are sample/assumed"
     )
     ws_boq.cell(row=gt_row, column=1, value="TOTAL")
     ws_boq.cell(row=gt_row, column=2, value="All Floors")
@@ -209,10 +225,10 @@ def export_boq_workbook(
     ws_boq.cell(row=gt_row, column=4, value="ALL CATEGORIES")
     ws_boq.cell(row=gt_row, column=5, value="GRAND TOTAL (INR)")
     ws_boq.cell(row=gt_row, column=6, value="Workbook Total")
-    ws_boq.cell(row=gt_row, column=7, value="Various")
+    ws_boq.cell(row=gt_row, column=7, value="Various (Assumed / Sample)")
     ws_boq.cell(row=gt_row, column=8, value=excl_note)
-    ws_boq.cell(row=gt_row, column=9, value=f"=SUM(I{sub_first}:I{sub_last})")
-    ws_boq.cell(row=gt_row, column=10, value="Mixed")
+    ws_boq.cell(row=gt_row, column=9, value=gt_qty_val)
+    ws_boq.cell(row=gt_row, column=10, value=gt_unit)
     ws_boq.cell(row=gt_row, column=11, value="N/A (Total)")
     ws_boq.cell(row=gt_row, column=12, value=f"=SUM(L{sub_first}:L{sub_last})")
     ws_boq.cell(row=gt_row, column=13, value=f"=SUM(M{sub_first}:M{sub_last})")
@@ -222,13 +238,14 @@ def export_boq_workbook(
         c.fill = _GRAND_FILL
         c.font = _GRAND_FONT
         c.border = _THIN_BORDER
-    ws_boq.cell(row=gt_row, column=9).number_format = "#,##0.##"
+    if gt_unit != "Mixed":
+        ws_boq.cell(row=gt_row, column=9).number_format = "#,##0.##"
     ws_boq.cell(row=gt_row, column=12).number_format = "#,##0.00"
     ws_boq.cell(row=gt_row, column=13).number_format = "0"
 
     _auto_fit_columns(
         ws_boq,
-        fixed={1: 9, 2: 14, 3: 8, 4: 21, 5: 36, 6: 34, 7: 16, 8: 46, 9: 11, 10: 7, 11: 22, 12: 24, 13: 18, 14: 26},
+        fixed={1: 9, 2: 14, 3: 8, 4: 21, 5: 36, 6: 34, 7: 26, 8: 48, 9: 18, 10: 7, 11: 22, 12: 24, 13: 24, 14: 26},
     )
 
     # ------------------------------------------------------------------
@@ -253,7 +270,7 @@ def export_boq_workbook(
     rev_sr = 1
     # 2a. Measurement / drawing anomalies (missing sheets, exploded pipes/wiring, mismatches, duplicates, excluded scopes)
     for nr in measurement_report.needs_review:
-        handles_str = ", ".join(nr.handles[:25]) + (" ..." if len(nr.handles) > 25 else "") if nr.handles else "None (sheet-level / missing check)"
+        handles_str = ", ".join(nr.handles[:25]) + (f" ... ({len(nr.handles)} total)" if len(nr.handles) > 25 else "") if nr.handles else "None (sheet-level / missing check)"
         sheet_img = f"output/sheets/{nr.sheet_id}.png" if nr.sheet_id not in ("N/A", "OUTSIDE_SHEETS", "") else "N/A"
         ws_rev.append(
             [

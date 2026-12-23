@@ -9,11 +9,11 @@ Everything for the deliverable lives inside [`boq/`](boq/):
 - **Main CLI pipeline**: [`boq/main.py`](boq/main.py)
 - **Streamlit dashboard**: [`boq/app.py`](boq/app.py)
 - **Workbook validator**: [`boq/validate.py`](boq/validate.py)
-- **Offline test suite (`16` tests)**: [`boq/tests/test_pipeline.py`](boq/tests/test_pipeline.py)
+- **Offline test suite (`18` tests)**: [`boq/tests/test_pipeline.py`](boq/tests/test_pipeline.py)
 - **Generated deliverables**:
   - [`boq/data/input/DD_GOSWAMI_31-01-2026_5494.dwg`](boq/data/input/DD_GOSWAMI_31-01-2026_5494.dwg)
   - [`boq/output/DD_GOSWAMI_31-01-2026_5494.dxf`](boq/output/DD_GOSWAMI_31-01-2026_5494.dxf)
-  - [`boq/output/boq.xlsx`](boq/output/boq.xlsx) (`106` BOQ line rows, live Excel formulas, `47` `Needs Review` entries, `13/13` sheets with `unaccounted = 0`)
+  - [`boq/output/boq.xlsx`](boq/output/boq.xlsx) (`115` BOQ line rows, live Excel formulas, `168` `Needs Review` entries, `13/13` sheets with `unaccounted = 0`)
   - [`boq/output/sheet_index.xlsx`](boq/output/sheet_index.xlsx)
   - [`boq/output/profile.md`](boq/output/profile.md)
   - [`boq/output/marked/`](boq/output/marked/) & [`boq/output/sheets/`](boq/output/sheets/)

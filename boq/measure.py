@@ -12,7 +12,7 @@ from ezdxf.math import bulge_to_arc
 from shapely.geometry import Polygon
 
 from context import LegendBox, SheetContext, TagRecord, find_nearby_texts
-from extract import ExtractedEntity, ExtractionResult, iter_approved_sheet_slots
+from extract import ExtractedEntity, ExtractionResult, iter_approved_sheet_slots, resolve_anonymous_block
 from sheets import SheetAssignmentResult, SheetRegion, _compute_block_local_centers, entity_world_point
 
 
@@ -711,18 +711,20 @@ def check_overlay_coincidence(
 def _deduplicate_same_block_inserts(
     inserts: list[ExtractedEntity],
     tol_in: float,
+    alias_map: dict[str, str] | None = None,
 ) -> tuple[dict[str, list[ExtractedEntity]], list[tuple[ExtractedEntity, ExtractedEntity, float]]]:
-    """Group inserts by resolved/block key and detect overlapping duplicates within tol_in."""
+    """Group inserts by canonical/aliased block key and detect overlapping duplicates within tol_in."""
     unique_by_block: dict[str, list[ExtractedEntity]] = defaultdict(list)
     duplicates: list[tuple[ExtractedEntity, ExtractedEntity, float]] = []
 
     by_block: dict[str, list[ExtractedEntity]] = defaultdict(list)
     for rec in inserts:
-        by_block[rec.block_name].append(rec)
+        canon = alias_map.get(rec.block_name, rec.block_name) if alias_map else rec.block_name
+        by_block[canon].append(rec)
 
     for bname, lst in by_block.items():
         # Preserve deterministic handle order so first insert stays primary
-        ordered = sorted(lst, key=lambda r: r.handle)
+        ordered = sorted(lst, key=lambda r: (0 if r.block_name == bname else 1, r.handle))
         kept: list[ExtractedEntity] = []
         for rec in ordered:
             dup_of = None
@@ -1101,6 +1103,7 @@ def measure_approved_sheets(
     tag_blocks = set(ext_cfg.get("tag_blocks", []))
     legend_blocks = set(ext_cfg.get("legend_symbol_blocks", []))
     furniture_blocks = set(ext_cfg.get("furniture_context_blocks", []))
+    block_aliases_cfg: dict[str, dict[str, str]] = ext_cfg.get("block_aliases", {}) or {}
     slot_allowlist: dict[str, set[str]] = {
         k: set(v) for k, v in ext_cfg.get("slot_block_allowlist", {}).items()
     }
@@ -1139,7 +1142,14 @@ def measure_approved_sheets(
     sheet_counted_handles: dict[str, set[str]] = defaultdict(set)
     sheet_annotation_handles: dict[str, set[str]] = defaultdict(set)
     sheet_excluded_reasons: dict[str, dict[str, str]] = defaultdict(dict)
+    dup_overlap_handles: dict[str, set[str]] = defaultdict(set)
     exploded_seen_sheets: set[tuple[str, str]] = set()
+    block_res_cache: dict[str, str] = {}
+
+    def _display_blk(bname: str) -> str:
+        if bname not in block_res_cache:
+            block_res_cache[bname] = resolve_anonymous_block(doc, bname)[0]
+        return block_res_cache[bname]
 
     slot_entries = iter_approved_sheet_slots(config)
     for floor_key, slot, spec in slot_entries:
@@ -1186,6 +1196,23 @@ def measure_approved_sheets(
             for bk in wall_res["buckets"]:
                 sheet_counted_handles[sid].update(bk["handles"])
                 spec_tag = f"{bk['avg_thick_mm']}mm (~{bk['avg_thick_in']} in)"
+                is_uncertain_full = "Full-Brick" in bk["name"] and bk["avg_thick_mm"] < 200
+                resolved_wall_name = (
+                    f"{bk['name']} — thickness uncertain (avg {bk['avg_thick_mm']}mm)"
+                    if is_uncertain_full
+                    else bk["name"]
+                )
+                work_txt = (
+                    f"partial, thickness uncertain (avg {bk['avg_thick_mm']}mm / ~{bk['avg_thick_in']} in): "
+                    f"{bk['pairs']} parallel LINE pairs = {bk['length_m']:.2f} m centreline"
+                    if is_uncertain_full
+                    else f"partial: {bk['pairs']} parallel LINE pairs = {bk['length_m']:.2f} m centreline (avg wall thickness {spec_tag})"
+                )
+                spec_txt = (
+                    f"partial, thickness uncertain (avg {bk['avg_thick_mm']}mm / ~{bk['avg_thick_in']} in)"
+                    if is_uncertain_full
+                    else f"partial, {spec_tag}"
+                )
                 items.append(
                     MeasuredItem(
                         item_id=f"{sid}__walls__{re.sub(r'[^A-Za-z0-9]+', '_', bk['name'])}",
@@ -1193,30 +1220,40 @@ def measure_approved_sheets(
                         sheet_id=sid,
                         slot="walls",
                         block_name=bk["name"],
-                        resolved_name=bk["name"],
+                        resolved_name=resolved_wall_name,
                         layer=",".join(sorted(w_layers)) if w_layers else "0",
                         measurement_kind="wall_centreline",
                         quantity=float(bk["length_m"]),
                         unit="m",
-                        working=f"{bk['pairs']} parallel LINE pairs = {bk['length_m']:.2f} m centreline (avg wall thickness {spec_tag})",
+                        working=work_txt,
                         handles=bk["handles"],
-                        nearby_texts=[f"{floor} Brickwork Plan", spec_tag],
+                        nearby_texts=[f"{floor} Brickwork Plan", "partial", spec_tag],
                         legend_text="",
-                        spec_hint=spec_tag,
+                        spec_hint=spec_txt,
                     )
                 )
-            if wall_res["masonry_hatch_count"] > 0:
+            has_low_full_brick = any(
+                "Full-Brick" in b["name"] and b["avg_thick_mm"] < 200
+                for b in wall_res["buckets"]
+            )
+            if wall_res["masonry_hatch_count"] > 0 or has_low_full_brick:
+                reason_txt = (
+                    f"Partial wall geometry: {sum(b['pairs'] for b in wall_res['buckets'])} parallel LINE pairs "
+                    f"({sum(b['length_m'] for b in wall_res['buckets']):.2f} m) measured; "
+                    f"{wall_res['masonry_hatch_count']} disjoint ANSI32/ANSI37 masonry hatches excluded to prevent double counting"
+                )
+                if has_low_full_brick:
+                    reason_txt += (
+                        ". Investigation of 169mm (6.67 in) Full-Brick avg: at the 10-in front facade W/V window openings, "
+                        "2 inner glazing lines sit at 10/3=3.33 in steps (< 3.54 in min bound), causing pairing across 2 steps = 6.67 in (169mm > 6.5 in cutoff)"
+                    )
                 needs_review.append(
                     NeedsReviewItem(
                         floor=floor,
                         sheet_id=sid,
                         slot="walls",
-                        item=f"{floor} Brickwork Wall Coverage Caveat",
-                        reason=(
-                            f"Partial wall geometry: {sum(b['pairs'] for b in wall_res['buckets'])} parallel LINE pairs "
-                            f"({sum(b['length_m'] for b in wall_res['buckets']):.2f} m) measured; "
-                            f"{wall_res['masonry_hatch_count']} disjoint ANSI32/ANSI37 masonry hatches excluded to prevent double counting"
-                        ),
+                        item=f"{floor} Brickwork Wall Coverage Caveat (partial)",
+                        reason=reason_txt,
                         handles=[h for b in wall_res["buckets"] for h in b["handles"][:10]],
                     )
                 )
@@ -1269,10 +1306,12 @@ def measure_approved_sheets(
         # Collect candidate INSERTs belonging to this slot & sheet
         candidates: list[ExtractedEntity] = []
         top_by_handle = {r.handle: r for r in top_records}
+        slot_aliases = {str(k): str(v) for k, v in (block_aliases_cfg.get(slot) or {}).items()}
 
         for rec in exp_inserts:
             root_h = rec.parent_handles[0].split("[")[0] if rec.parent_handles else rec.handle.split("[")[0]
             bn = rec.block_name
+            canon_bn = slot_aliases.get(bn, bn)
             in_leg = ctx.point_in_legend(rec.position[0], rec.position[1])
 
             if bn in title_blocks:
@@ -1291,33 +1330,34 @@ def measure_approved_sheets(
             if (ignore_frozen and rec.layer_frozen) or (ignore_off and not rec.layer_on):
                 sheet_excluded_reasons[sid].setdefault(root_h, f"frozen_or_off_layer ({rec.layer})")
                 continue
-            if include_only and bn not in include_only:
+            if include_only and canon_bn not in include_only:
                 sheet_excluded_reasons[sid].setdefault(root_h, f"filtered_by_sheet_rule (only {sorted(include_only)})")
                 continue
-            if bn in exclude_blocks:
+            if canon_bn in exclude_blocks:
                 sheet_excluded_reasons[sid].setdefault(root_h, f"excluded_on_sheet ({bn} taken from companion sheet)")
                 continue
-            if bn in furniture_blocks and bn not in include_only:
+            if canon_bn in furniture_blocks and canon_bn not in include_only:
                 sheet_excluded_reasons[sid].setdefault(root_h, f"furniture_or_non_mep_context ({bn})")
                 continue
             # If slot allowlist exists and insert isn't in it, skip (don't count doors on electrical sheet!)
-            if allowed_for_slot and bn not in allowed_for_slot and not any(bn.upper().startswith("SB") for _ in [1] if slot == "electrical"):
-                # Note: wait — only count allowed slot blocks; mark others excluded with reason
+            if allowed_for_slot and canon_bn not in allowed_for_slot and not any(bn.upper().startswith("SB") for _ in [1] if slot == "electrical"):
                 sheet_excluded_reasons[sid].setdefault(root_h, f"other_discipline_background ({bn} not in {slot} scope)")
                 continue
 
             # For composite blocks (`*U...` nested chains or `SB*` switchboards), skip sub-children inside SB blocks
             if rec.is_nested and rec.parent_handles:
                 parent_bn = top_by_handle.get(root_h).block_name if root_h in top_by_handle else ""
-                if parent_bn in allowed_for_slot:
+                parent_canon = slot_aliases.get(parent_bn, parent_bn)
+                if parent_canon in allowed_for_slot:
                     continue
 
             candidates.append(rec)
 
-        # Deduplicate overlapping identical blocks (e.g., 0.00" double-stamped LINGHT or <1" traps)
-        unique_by_block, dup_pairs = _deduplicate_same_block_inserts(candidates, dup_tol)
+        # Deduplicate overlapping identical (or aliased) blocks
+        unique_by_block, dup_pairs = _deduplicate_same_block_inserts(candidates, dup_tol, alias_map=slot_aliases)
         for dup_rec, kept_rec, dist in dup_pairs:
             root_h = dup_rec.parent_handles[0].split("[")[0] if dup_rec.parent_handles else dup_rec.handle.split("[")[0]
+            dup_overlap_handles[sid].add(root_h)
             sheet_excluded_reasons[sid][root_h] = f"duplicate_overlapping_insert ({dup_rec.block_name} within {dist:.2f}\" of {kept_rec.handle})"
             needs_review.append(
                 NeedsReviewItem(
@@ -1330,12 +1370,52 @@ def measure_approved_sheets(
                 )
             )
 
+        # Record non-overlap verification whenever config.yaml aliases (e.g. '27' -> 'S') are present
+        alias_notes_by_canon: dict[str, str] = {}
+        for orig_bn, tgt_canon in sorted(slot_aliases.items()):
+            grp = unique_by_block.get(tgt_canon, [])
+            orig_recs = [r for r in grp if r.block_name == orig_bn]
+            base_recs = [r for r in grp if r.block_name == tgt_canon]
+            if not orig_recs:
+                continue
+            cross_dists = [
+                math.hypot(a.position[0] - b.position[0], a.position[1] - b.position[1])
+                for a in orig_recs
+                for b in base_recs
+            ]
+            min_cross = min(cross_dists) if cross_dists else None
+            overlaps_with_alias = sum(
+                1 for d, k, _ in dup_pairs if orig_bn in (d.block_name, k.block_name)
+            )
+            min_sep_str = f"{min_cross:.2f} in" if min_cross is not None else "N/A (no base blocks)"
+            alias_notes_by_canon[tgt_canon] = (
+                f"{len(base_recs)} {tgt_canon} + {len(orig_recs)} {orig_bn} [alias->{tgt_canon} via config.yaml]; "
+                f"{overlaps_with_alias} overlaps, min sep {min_sep_str}"
+            )
+            overlay_checks.append(
+                {
+                    "base_sheet_id": sid,
+                    "overlay_sheet_id": f"{sid} ({orig_bn}->{tgt_canon})",
+                    "anchor_block": tgt_canon,
+                    "base_compare_block": tgt_canon,
+                    "base_count": len(base_recs),
+                    "target_block": orig_bn,
+                    "target_count": len(orig_recs),
+                    "max_anchor_residual_in": 0.0,
+                    "min_distance_in": round(min_cross, 2) if min_cross is not None else None,
+                    "coincident": {f"within_{dup_tol:g}in": overlaps_with_alias},
+                    "status": "NO_OVERLAP" if overlaps_with_alias == 0 else "OVERLAP_FOUND",
+                }
+            )
+
         dup_map_by_block: dict[str, list[str]] = defaultdict(list)
         for dup_rec, _k, _d in dup_pairs:
-            dup_map_by_block[dup_rec.block_name].append(dup_rec.handle)
+            dup_canon = slot_aliases.get(dup_rec.block_name, dup_rec.block_name)
+            dup_map_by_block[dup_canon].append(dup_rec.handle)
 
         # Opening cross-check & grouping for doors / windows / ventilators
         paired_door_tags: dict[str, str] = {}
+        tag_fallback_used = False
         if slot in ("doors", "windows", "ventilators"):
             open_cfg = ext_cfg.get("openings_cross_check", {})
             prefixes = list(spec.get("tag_prefixes") or open_cfg.get(f"{slot[:-1]}_tag_prefixes", ["D"]))
@@ -1355,8 +1435,65 @@ def measure_approved_sheets(
             )
             opening_checks.append(chk)
 
+            if (
+                slot in ("windows", "ventilators")
+                and chk.block_count == 0
+                and chk.unique_tag_count > 0
+                and bool(spec.get("allow_tag_fallback", False))
+            ):
+                tag_fallback_used = True
+                pref_tup = tuple(p.upper() for p in prefixes)
+                raw_slot_tags = [t for t in ctx.tags if any(t.tag_value.upper().startswith(p) for p in pref_tup)]
+                u_tags, dup_slot_tags = _deduplicate_tags(raw_slot_tags, tol_in=1.0)
+                tags_by_val: dict[str, list[TagRecord]] = defaultdict(list)
+                for tg in u_tags:
+                    tags_by_val[tg.tag_value.upper()].append(tg)
+                dups_by_val: dict[str, list[str]] = defaultdict(list)
+                for dg in dup_slot_tags:
+                    dups_by_val[dg.tag_value.upper()].append(dg.handle)
+
+                noun = "Window" if slot == "windows" else "Ventilator"
+                for tag_val, tag_grp in sorted(tags_by_val.items()):
+                    t_handles = [t.handle for t in tag_grp]
+                    sheet_counted_handles[sid].update(t_handles)
+                    dup_t_handles = dups_by_val.get(tag_val, [])
+                    dup_note = (
+                        f"; {len(dup_t_handles)} coincident duplicate stamp(s) {dup_t_handles} omitted"
+                        if dup_t_handles
+                        else ""
+                    )
+                    items.append(
+                        MeasuredItem(
+                            item_id=f"{sid}__{slot}__tag_{re.sub(r'[^A-Za-z0-9]+', '_', tag_val)}",
+                            floor=floor,
+                            sheet_id=sid,
+                            slot=slot,
+                            block_name=f"{tag_grp[0].block_name} ({tag_val}) [tag-based, verify]",
+                            resolved_name=f"{noun} ({tag_val}) [tag-based, verify]",
+                            layer=tag_grp[0].layer,
+                            measurement_kind="count",
+                            quantity=float(len(tag_grp)),
+                            unit="Nos",
+                            working=(
+                                f"tag-based, verify: {len(tag_grp)} unique {tag_val} tag(s) "
+                                f"(0 INSERT blocks on {sid}{dup_note}) = {len(tag_grp)} Nos"
+                            ),
+                            handles=t_handles,
+                            nearby_texts=[f"Tag {tag_val}", "tag-based, verify"],
+                            legend_text="",
+                            spec_hint=f"{tag_val} (tag-based, verify)",
+                            raw_quantity=float(len(tag_grp) + len(dup_t_handles)),
+                            duplicate_handles=dup_t_handles,
+                        )
+                    )
+
             if chk.mismatch != 0 or chk.duplicate_tag_handles or cc_sid != sid:
-                if chk.mismatch != 0:
+                if tag_fallback_used:
+                    msg = (
+                        f"tag-based, verify: BOQ quantity counted from {chk.unique_tag_count} unique {'/'.join(prefixes)} tags "
+                        f"(0 INSERT blocks on {sid}; {chk.note}); tags={chk.tag_breakdown}"
+                    )
+                elif chk.mismatch != 0:
                     msg = f"Block count vs tag mismatch: {chk.note}; tags={chk.tag_breakdown}"
                 elif cc_sid != sid:
                     msg = f"Blocks taken from {sid} because {cc_sid} uses exploded wall lines + {chk.tag_breakdown} tags (0 blocks on {cc_sid})"
@@ -1367,7 +1504,7 @@ def measure_approved_sheets(
                         floor=floor,
                         sheet_id=sid,
                         slot=slot,
-                        item=f"{floor} {slot.title()} block/tag check",
+                        item=f"{floor} {slot.title()} block/tag check" + (" (tag-based, verify)" if tag_fallback_used else ""),
                         reason=msg,
                         handles=chk.orphan_tag_handles or chk.duplicate_tag_handles,
                     )
@@ -1439,6 +1576,13 @@ def measure_approved_sheets(
                     **({"ignore_patterns": ctx.nearby_text_ignore_patterns} if ctx.nearby_text_ignore_patterns else {}),
                 )
                 work = f"{len(grp)} {bname} blocks = {len(grp)} Nos"
+                distinct_raw_blocks = sorted(
+                    {r.block_name for r in grp},
+                    key=lambda n: (0 if n == bname else 1, n),
+                )
+                block_label = " + ".join(distinct_raw_blocks) if len(distinct_raw_blocks) > 1 else (grp[0].resolved_block_name or bname)
+                if bname in alias_notes_by_canon:
+                    work = f"{len(grp)} shower blocks ({alias_notes_by_canon[bname]}) = {len(grp)} Nos"
                 if dup_h:
                     work += f" ({raw_cnt} raw; {len(dup_h)} overlapping duplicate {dup_h} excluded)"
                 spec_hint = f"{w_in * unit_check.to_meters:.2f}m x {h_in * unit_check.to_meters:.2f}m" if w_in > 0.1 else ""
@@ -1448,8 +1592,8 @@ def measure_approved_sheets(
                         floor=floor,
                         sheet_id=sid,
                         slot=slot,
-                        block_name=grp[0].resolved_block_name or bname,
-                        resolved_name=bname,
+                        block_name=block_label,
+                        resolved_name=block_label,
                         layer=grp[0].layer,
                         measurement_kind="count",
                         quantity=float(len(grp)),
@@ -1611,6 +1755,37 @@ def measure_approved_sheets(
                 exclusion_breakdown=reason_counts,
             )
         )
+
+        # List EVERY uncounted INSERT block on this approved sheet in Needs Review with its reason
+        uncounted_groups: dict[tuple[str, str], list[str]] = defaultdict(list)
+        for e in raw_ents:
+            if e.dxftype() != "INSERT":
+                continue
+            eh = e.dxf.handle
+            if eh in counted_set or eh in dup_overlap_handles[sid]:
+                continue
+            bn = e.dxf.name
+            disp_bn = _display_blk(bn)
+            if eh in anno_final:
+                if slot_lbl == "doors":
+                    reason = "Annotation tag block (paired D-series door tag marker; W/V tags counted separately or unblocked)"
+                else:
+                    reason = "Annotation tag block (door/window/ventilator tag stamp repeated on background plan; openings counted on architectural sheet)"
+            else:
+                reason = excl_final.get(eh, f"excluded_or_unmeasured_block ({bn} on layer {e.dxf.layer})")
+            uncounted_groups[(disp_bn, reason)].append(eh)
+
+        for (disp_bn, raw_reason), hlist in sorted(uncounted_groups.items()):
+            needs_review.append(
+                NeedsReviewItem(
+                    floor=floor_lbl,
+                    sheet_id=sid,
+                    slot="uncounted_block",
+                    item=f"Uncounted block: {disp_bn} ({len(hlist)} Nos)",
+                    reason=raw_reason,
+                    handles=sorted(hlist),
+                )
+            )
 
     return MeasurementReport(
         unit_check=unit_check,

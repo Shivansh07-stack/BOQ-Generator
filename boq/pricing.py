@@ -52,6 +52,7 @@ DEFAULT_SAMPLE_RATES: list[dict[str, Any]] = [
     {"material": "Flush Wooden Door Standard D1 D3", "spec": "D1 D3 ~0.92m x 2.1m Laminated Flush Door with Frame & Hardware", "category": "Doors & Windows", "brand": "CenturyPly", "unit": "Nos", "unit price (INR)": 16000.0, "availability": "Made to Order (7d)", "source": "SAMPLE RATE (Market Est.)", "date checked": "2026-12-22"},
     {"material": "Flush Waterproof Toilet Door D2", "spec": "D2 ~0.76m x 2.1m WPC/Flush Toilet Door with Frame & Hardware", "category": "Doors & Windows", "brand": "Greenply", "unit": "Nos", "unit price (INR)": 11800.0, "availability": "In Stock", "source": "SAMPLE RATE (Market Est.)", "date checked": "2026-12-22"},
     {"material": "Glazed Aluminium Sliding Window W1", "spec": "W1 ~0.91m Wide Powder-Coated Aluminium Window", "category": "Doors & Windows", "brand": "Jindal", "unit": "Nos", "unit price (INR)": 7500.0, "availability": "Made to Order (10d)", "source": "SAMPLE RATE (Market Est.)", "date checked": "2026-12-22"},
+    {"material": "Glazed Aluminium Sliding Window W", "spec": "W ~2.13m (7'-0\") Wide Powder-Coated Aluminium Front Window", "category": "Doors & Windows", "brand": "Jindal", "unit": "Nos", "unit price (INR)": 16500.0, "availability": "Made to Order (10d)", "source": "SAMPLE RATE (Market Est.)", "date checked": "2026-12-22"},
     {"material": "Louvered Toilet Ventilator V", "spec": "V ~0.61m Wide Aluminium Louvered Ventilator with Exhaust Cutout", "category": "Doors & Windows", "brand": "Jindal", "unit": "Nos", "unit price (INR)": 3200.0, "availability": "In Stock", "source": "SAMPLE RATE (Market Est.)", "date checked": "2026-12-22"},
     # Linear / Area items (used by tests & Step 8 walls/areas)
     {"material": "PVC Insulated Conduit & Copper Wiring Loop", "spec": "25mm Concealed Conduit", "category": "Electrical", "brand": "Polycab", "unit": "m", "unit price (INR)": 185.0, "availability": "In Stock", "source": "SAMPLE RATE (Market Est.)", "date checked": "2026-12-22"},
@@ -265,12 +266,31 @@ def price_items(
 
         if best_row is not None:
             price_val = float(best_row["unit price (INR)"])
-            final_brand = drawing_brand or str(best_row.get("brand", "")).strip() or "Unspecified (not in drawing/rate master)"
-            avail = str(best_row.get("availability", "")).strip() or "Available (status not stated)"
+            raw_brand = str(best_row.get("brand", "")).strip()
+            raw_avail = str(best_row.get("availability", "")).strip()
             source_lbl = str(best_row.get("source", "")).strip() or "SAMPLE RATE"
+            is_sample_row = "SAMPLE" in source_lbl.upper()
+            if drawing_brand:
+                final_brand = drawing_brand
+            elif raw_brand:
+                final_brand = (
+                    f"{raw_brand} (Assumed / Sample)"
+                    if "ASSUMED" not in raw_brand.upper() and "SAMPLE" not in raw_brand.upper()
+                    else raw_brand
+                )
+            else:
+                final_brand = "Unspecified (assumed N/A)"
+            if raw_avail:
+                avail = (
+                    f"{raw_avail} (Sample / Assumed)"
+                    if is_sample_row and "ASSUMED" not in raw_avail.upper() and "SAMPLE" not in raw_avail.upper()
+                    else raw_avail
+                )
+            else:
+                avail = "Available (assumed / sample)"
         else:
             price_val = None
-            final_brand = drawing_brand or "Not specified (unpriced item)"
+            final_brand = drawing_brand or "Not specified (assumed N/A)"
             avail = "Not found"
             source_lbl = "Not found in rate master"
 

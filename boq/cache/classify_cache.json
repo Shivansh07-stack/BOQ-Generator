@@ -1,0 +1,474 @@
+{
+  "90945203382b541d923e8b53": {
+    "material_name": "Ceiling Light",
+    "category": "Electrical",
+    "spec": "Room 1 Switch (Cove) Ceiling Light Point",
+    "is_material": true,
+    "evidence": "block ELEC-LINGHT on Electrical sheet + nearby text Room 1 Switch (Cove) Ceiling Light Point",
+    "confidence": 0.95
+  },
+  "c7119f1081bbd2b58c698b2f": {
+    "material_name": "Toilet",
+    "category": "Plumbing & Sanitary",
+    "spec": "0.53m x 0.48m",
+    "is_material": true,
+    "evidence": "legend text TOILET; spec 0.53m x 0.48m",
+    "confidence": 0.95
+  },
+  "48afddd42e2806fae1287640": {
+    "material_name": "Floor Trape",
+    "category": "Plumbing & Sanitary",
+    "spec": "TOILET; 0.10m x 0.10m",
+    "is_material": true,
+    "evidence": "block FLOOR TRAPE on Plumbing & Sanitary sheet + nearby text TOILET; spec 0.10m x 0.10m",
+    "confidence": 0.95
+  },
+  "605189e81fd76870ce882548": {
+    "material_name": "NAANI Trapezoidal Pipe",
+    "category": "Plumbing & Sanitary",
+    "spec": "0.10m x 0.10m",
+    "is_material": true,
+    "evidence": "block NAANI TRAPE on Plumbing & Sanitary sheet + nearby text TOILET",
+    "confidence": 0.95
+  },
+  "c000fd47d8b9325efd0d0ca4": {
+    "material_name": "Sink",
+    "category": "Plumbing & Sanitary",
+    "spec": "0.47m x 0.26m",
+    "is_material": true,
+    "evidence": "legend text TOI.1; spec 0.47m x 0.26m",
+    "confidence": 0.98
+  },
+  "cd277eba9be770709381bbfa": {
+    "material_name": "WC",
+    "category": "Plumbing & Sanitary",
+    "spec": "0.76m x 0.60m",
+    "is_material": true,
+    "evidence": "block W. C + nearby text WC specification",
+    "confidence": 0.98
+  },
+  "476529132892ba88f596411e": {
+    "material_name": "Basin",
+    "category": "Plumbing & Sanitary",
+    "spec": "0.53m x 0.49m",
+    "is_material": true,
+    "evidence": "block WASH BASIN + nearby text TOI.1; spec 0.53m x 0.49m",
+    "confidence": 0.98
+  },
+  "515c525f32dc78b73368d80a": {
+    "material_name": "Toilet",
+    "category": "Plumbing & Sanitary",
+    "spec": "0.77m x 0.72m",
+    "is_material": true,
+    "evidence": "block WC + nearby text TOILET",
+    "confidence": 0.95
+  },
+  "50ec8a5dd0ae6d4d4c2e92b7": {
+    "material_name": "Sink",
+    "category": "Furniture & Fixtures",
+    "spec": "1.17m x 0.57m",
+    "is_material": true,
+    "evidence": "block sink12 on Plumbing & Sanitary sheet + nearby text Sink",
+    "confidence": 0.95
+  },
+  "0041dedf266494d435c79459": {
+    "material_name": "Wooden Door",
+    "category": "Doors & Windows",
+    "spec": "D1 (~0.92 m wide)",
+    "is_material": true,
+    "evidence": "block DOOR 1 (D1) + nearby text KITCHEN; Tag D1; spec D1 (~0.92 m wide)",
+    "confidence": 0.95
+  },
+  "ab8190007659e7aa26f69a35": {
+    "material_name": "Door",
+    "category": "Doors & Windows",
+    "spec": "D2 (~0.76 m wide)",
+    "is_material": true,
+    "evidence": "block DOOR 1 (D2), legend text TOILET; Tag D2, nearby text spec D2 (~0.76 m wide)",
+    "confidence": 0.95
+  },
+  "7564f06a79f40b8cdd5c28fa": {
+    "material_name": "Wind",
+    "category": "Unknown",
+    "spec": "0.91m x 0.13m",
+    "is_material": false,
+    "evidence": "legend Wind, nearby text spec 0.91m x 0.13m",
+    "confidence": 0.85
+  },
+  "749e7963277284d035340474": {
+    "material_name": "Ventilation System",
+    "category": "Furniture & Fixtures",
+    "spec": "0.61m x 0.13m",
+    "is_material": true,
+    "evidence": "legend text 'spec 0.61m x 0.13m' on Ventilation System",
+    "confidence": 0.85
+  },
+  "7c55d6861e24bcaa60267ef9": {
+    "material_name": "Ventilation System",
+    "category": "Furniture & Fixtures",
+    "spec": "0.61m x 0.10m",
+    "is_material": true,
+    "evidence": "legend text 'spec 0.61m x 0.10m' on Ventilation System",
+    "confidence": 0.85
+  },
+  "4774921aaf810fbecbf5fbc1": {
+    "material_name": "Ceiling Fan",
+    "category": "Electrical",
+    "spec": "Room 3; 0.75m x 0.75m",
+    "is_material": true,
+    "evidence": "block FAN on Electrical sheet + nearby text Room 3; spec 0.75m x 0.75m",
+    "confidence": 0.98
+  },
+  "0b77080b788891941f757d62": {
+    "material_name": "Light Fixture",
+    "category": "Electrical",
+    "spec": "0.25m x 0.09m",
+    "is_material": true,
+    "evidence": "block LINGHT on Electrical sheet + nearby text ROOM 7; spec 0.25m x 0.09m",
+    "confidence": 0.95
+  },
+  "6961208d00dc5b36467a1785": {
+    "material_name": "Switchbox",
+    "category": "Structural",
+    "spec": "10 Module Plate & Box",
+    "is_material": true,
+    "evidence": "block 10 Module Switch Box (MSB) + legend text ELECTRICAL LEGEND (SB1-SB8 modular boxes)",
+    "confidence": 0.95
+  },
+  "4f82661fb976f0aafa876c89": {
+    "material_name": "Switchbox",
+    "category": "Structural",
+    "spec": "12 Module Plate & Box",
+    "is_material": true,
+    "evidence": "block 12 Module Switch Box (MSB) + legend text ELECTRICAL LEGEND (SB1-SB8 modular boxes)",
+    "confidence": 0.95
+  },
+  "0292a95c0880cdb24ed7ab86": {
+    "material_name": "Switchbox",
+    "category": "Structural",
+    "spec": "2 Module Plate & Box",
+    "is_material": true,
+    "evidence": "block 2 Module Switch Box (MSB) + legend text ELECTRICAL LEGEND (SB1-SB8 modular boxes) + nearby callout 'Switchboard Callout Enclosures'",
+    "confidence": 0.95
+  },
+  "07e64898a7c30e53b2cd8596": {
+    "material_name": "Switchbox",
+    "category": "Structural",
+    "spec": "4 Module Plate & Box",
+    "is_material": true,
+    "evidence": "block 4 Module Switch Box (MSB) + legend text ELECTRICAL LEGEND (SB1-SB8 modular boxes) + nearby callout 'Switchboard Callout Enclosures'",
+    "confidence": 0.95
+  },
+  "b91d992153e24556ff612fe4": {
+    "material_name": "Switchbox",
+    "category": "Structural",
+    "spec": "6 Module Plate & Box",
+    "is_material": true,
+    "evidence": "block 6 Module Switch Box (MSB) + legend text ELECTRICAL LEGEND (SB1-SB8 modular boxes)",
+    "confidence": 0.95
+  },
+  "5d514aee5ff3b2c7cfa8da3f": {
+    "material_name": "Switchbox",
+    "category": "Structural",
+    "spec": "8 Module Plate & Box",
+    "is_material": true,
+    "evidence": "block 8 Module Switch Box (MSB) + legend ELECTRICAL LEGEND (SB1-SB8 modular boxes) + nearby text Switchboard Callout Enclosures",
+    "confidence": 0.95
+  },
+  "443896765f180e200ae9d9d5": {
+    "material_name": "Power Socket",
+    "category": "Electrical",
+    "spec": "16A Socket",
+    "is_material": true,
+    "evidence": "block 16A Power Socket (AC) + legend text Switchboard callouts on plan + nearby text Parsed from SB callouts: Socket (AC)",
+    "confidence": 0.95
+  },
+  "dc5da858273f7a205cfddb61": {
+    "material_name": "Power Socket",
+    "category": "Electrical",
+    "spec": "16A Socket",
+    "is_material": true,
+    "evidence": "block 16A Power Socket (Geyser) + legend text Switchboard callouts on plan + nearby text Parsed from SB callouts: Socket (GYSER)",
+    "confidence": 0.95
+  },
+  "f3f0dab3f6861bf57e03b33c": {
+    "material_name": "Switch",
+    "category": "Electrical",
+    "spec": "5A 1-Way Switch",
+    "is_material": true,
+    "evidence": "block 5A Modular Switch (Bedside Lamp) + legend text Switchboard callouts on plan + nearby text Parsed from SB callouts: Switch(lamp)",
+    "confidence": 0.95
+  },
+  "ae41b9c918010d0fd5482c65": {
+    "material_name": "Switch",
+    "category": "Electrical",
+    "spec": "5A 1-Way Switch",
+    "is_material": true,
+    "evidence": "legend text SwitchFan, spec 5A 1-Way Switch, nearby text Switch Fan",
+    "confidence": 0.98
+  },
+  "b577552aabfe9bf488c9cd53": {
+    "material_name": "Switch",
+    "category": "Electrical",
+    "spec": "5A 1-Way Switch",
+    "is_material": true,
+    "evidence": "block 5A Modular Switch (Ceiling Light) + legend text Switchboard callouts on plan + nearby text Parsed from SB callouts: Switch (CL)",
+    "confidence": 0.98
+  },
+  "6ca80651015676d155a76a60": {
+    "material_name": "Switch",
+    "category": "Electrical",
+    "spec": "5A 1-Way Switch",
+    "is_material": true,
+    "evidence": "block 5A Modular Switch (Cove Light) + legend text Switchboard callouts on plan + nearby text Parsed from SB callouts: Switch(Cove)",
+    "confidence": 0.95
+  },
+  "a7fe00ee47bb72f87843f7f6": {
+    "material_name": "Exhaust Fan Switch",
+    "category": "Electrical",
+    "spec": "5A 1-Way Switch",
+    "is_material": true,
+    "evidence": "legend text Switchboard callouts on plan + nearby text Parsed from SB callouts: Switch Agjes Fan, Switch (Exhaust)",
+    "confidence": 0.98
+  },
+  "88a2e1871da9d0f00b74fe2f": {
+    "material_name": "Switch",
+    "category": "Electrical",
+    "spec": "5A 1-Way/2-Way Switch",
+    "is_material": true,
+    "evidence": "block 5A Modular Switch (Staircase Light) + legend text Switchboard callouts on plan + nearby text Parsed from SB callouts: Switch(STAIRCASE)",
+    "confidence": 0.95
+  },
+  "75952ba938d1e09656f29ed5": {
+    "material_name": "Switch",
+    "category": "Electrical",
+    "spec": "5A 1-Way Switch",
+    "is_material": true,
+    "evidence": "block 5A Modular Switch (TV Point) + legend text Switchboard callouts on plan + nearby text Parsed from SB callouts: Switch(TV)",
+    "confidence": 0.95
+  },
+  "32fef3a66c11dce6a2b4a506": {
+    "material_name": "Socket",
+    "category": "Electrical",
+    "spec": "5A Socket",
+    "is_material": true,
+    "evidence": "legend_text Switchboard callouts on plan + nearby_text Parsed from SB callouts: Socket (TRIMMER)",
+    "confidence": 0.95
+  },
+  "07b838baf693e76aa4d88908": {
+    "material_name": "Step Fan Regulator",
+    "category": "Unknown",
+    "spec": "Step Fan Regulator",
+    "is_material": false,
+    "evidence": "legend_text 'Switchboard callouts on plan' + nearby_text 'Parsed from SB callouts: Switch Regulator'",
+    "confidence": 0.95
+  },
+  "6b5deb8e6dfc3715c38d5fde": {
+    "material_name": "Speaker Switch",
+    "category": "Electrical",
+    "spec": "Speaker Switch/Point",
+    "is_material": true,
+    "evidence": "legend text 'Switchboard callouts on plan' + nearby text 'Parsed from SB callouts: Switch (Speaker)'",
+    "confidence": 0.95
+  },
+  "dd9065104fc6484f48a2df0d": {
+    "material_name": "Door",
+    "category": "Doors & Windows",
+    "spec": "D1 (~1.07 m wide)",
+    "is_material": true,
+    "evidence": "block DOOR 1 (D1) + legend text Tag D1; spec D1 (~1.07 m wide)",
+    "confidence": 0.95
+  },
+  "59b60734d6ca7d2efcbe1e7f": {
+    "material_name": "Door",
+    "category": "Doors & Windows",
+    "spec": "Tagged as D3 (~0.92 m wide)",
+    "is_material": true,
+    "evidence": "legend text Tag D3; nearby text Tag D3; spec D3 (~0.92 m wide)",
+    "confidence": 0.98
+  },
+  "017a774ac419cb773b57569d": {
+    "material_name": "Light Fixture",
+    "category": "Electrical",
+    "spec": "0.19m x 0.19m",
+    "is_material": true,
+    "evidence": "legend_light + nearby_text TOI.8; spec 0.19m x 0.19m",
+    "confidence": 0.95
+  },
+  "cadcb2f3ffce30a2cad369c3": {
+    "material_name": "Ceiling Light Fixture",
+    "category": "Electrical",
+    "spec": "LED Ceiling Light Point",
+    "is_material": true,
+    "evidence": "block CLG_LAMP on Electrical sheet + nearby text Ceiling Light",
+    "confidence": 0.95
+  },
+  "a370946eaa8c179c1e4758c1": {
+    "material_name": "WC",
+    "category": "Plumbing & Sanitary",
+    "spec": "0.76m x 0.60m",
+    "is_material": true,
+    "evidence": "block W.C + nearby text WC specification",
+    "confidence": 0.98
+  },
+  "5b5f636a9f3c2e0df70c0306": {
+    "material_name": "Basin",
+    "category": "Plumbing & Sanitary",
+    "spec": "0.53m x 0.49m",
+    "is_material": true,
+    "evidence": "block WASH BASIN + nearby text TOI.1; spec 0.53m x 0.49m",
+    "confidence": 0.98
+  },
+  "ae23862c9781fbb7ac0e18c0": {
+    "material_name": "Toilet",
+    "category": "Plumbing & Sanitary",
+    "spec": "0.77m x 0.72m",
+    "is_material": true,
+    "evidence": "block WC + nearby text TOILET",
+    "confidence": 0.95
+  },
+  "f5a29525feb7a47a6f35b7b7": {
+    "material_name": "Door",
+    "category": "Doors & Windows",
+    "spec": "D1 (~0.92 m wide)",
+    "is_material": true,
+    "evidence": "block DOOR 1 (D1) + nearby text KITCHEN; Tag D1; spec D1 (~0.92 m wide)",
+    "confidence": 0.95
+  },
+  "b6e991018f1a645d81ad1073": {
+    "material_name": "Door",
+    "category": "Doors & Windows",
+    "spec": "D2 (~0.76 m wide)",
+    "is_material": true,
+    "evidence": "block DOOR 1 (D2) + nearby text TOILET; Tag D2; spec D2 (~0.76 m wide)",
+    "confidence": 0.95
+  },
+  "399ab514bd633847f5c52cc0": {
+    "material_name": "Ceiling Fan",
+    "category": "Electrical",
+    "spec": "0.75m x 0.75m",
+    "is_material": true,
+    "evidence": "block FAN on Electrical sheet + nearby text ROOM 3",
+    "confidence": 0.98
+  },
+  "1e754d61970b7cc70680ac44": {
+    "material_name": "Light Fixture",
+    "category": "Electrical",
+    "spec": "0.25m x 0.09m",
+    "is_material": true,
+    "evidence": "block LINGHT on Electrical sheet + nearby text ROOM 7",
+    "confidence": 0.95
+  },
+  "be1b0758c3d5a68687cf2dca": {
+    "material_name": "Power Socket",
+    "category": "Electrical",
+    "spec": "16A Socket",
+    "is_material": true,
+    "evidence": "block 16A Power Socket (AC) + legend text Switchboard callouts on plan + nearby text Parsed from SB callouts: Socket (AC)",
+    "confidence": 0.95
+  },
+  "d2988d44625fd2c4c839d47d": {
+    "material_name": "Power Socket",
+    "category": "Electrical",
+    "spec": "16A Socket",
+    "is_material": true,
+    "evidence": "block 16A Power Socket (Geyser) + nearby text Parsed from SB callouts: Socket (GYSER)",
+    "confidence": 0.95
+  },
+  "a39c363d173aaf6e3aaa399e": {
+    "material_name": "Switch",
+    "category": "Electrical",
+    "spec": "5A 1-Way Switch",
+    "is_material": true,
+    "evidence": "block 5A Modular Switch (Bedside Lamp) + legend text Switch(lamp)",
+    "confidence": 0.95
+  },
+  "bd1976332f8f8ca5190925f5": {
+    "material_name": "Switch",
+    "category": "Electrical",
+    "spec": "5A 1-Way Switch",
+    "is_material": true,
+    "evidence": "block 5A Modular Switch (Ceiling Fan) + nearby text Parsed from SB callouts: Switch Fan",
+    "confidence": 0.98
+  },
+  "66430c6c70b63dab91cda71d": {
+    "material_name": "Switch",
+    "category": "Electrical",
+    "spec": "5A 1-Way Switch",
+    "is_material": true,
+    "evidence": "block 5A Modular Switch (Ceiling Light) + legend text Switchboard callouts on plan + nearby text Parsed from SB callouts: Switch (CL)",
+    "confidence": 0.98
+  },
+  "3b19344d84f7832bc3b276a8": {
+    "material_name": "Switch",
+    "category": "Electrical",
+    "spec": "5A 1-Way Switch",
+    "is_material": true,
+    "evidence": "block 5A Modular Switch (Cove Light) + legend text Switchboard callouts on plan + nearby text Parsed from SB callouts: Switch(Cove)",
+    "confidence": 0.95
+  },
+  "779b5865111b7ba4b0cb3bf0": {
+    "material_name": "Exhaust Fan Switch",
+    "category": "Electrical",
+    "spec": "5A 1-Way Switch",
+    "is_material": true,
+    "evidence": "block 5A Modular Switch (Exhaust Fan) + nearby text Parsed from SB callouts: Switch Agjes Fan, Switch (Exhaust)",
+    "confidence": 0.98
+  },
+  "196663111b019324e6a3b4c8": {
+    "material_name": "Switch",
+    "category": "Electrical",
+    "spec": "5A 1-Way/2-Way Switch",
+    "is_material": true,
+    "evidence": "block 5A Modular Switch (Staircase Light) + nearby text Parsed from SB callouts: Switch(STAIRCASE)",
+    "confidence": 0.95
+  },
+  "6c210d7ab0ec066c01bae764": {
+    "material_name": "Switch",
+    "category": "Electrical",
+    "spec": "5A 1-Way Switch",
+    "is_material": true,
+    "evidence": "block 5A Modular Switch (TV Point) + legend text Switchboard callouts on plan + nearby text Parsed from SB callouts: Switch(TV)",
+    "confidence": 0.95
+  },
+  "1869776373221615069eaadb": {
+    "material_name": "Socket",
+    "category": "Electrical",
+    "spec": "5A Socket",
+    "is_material": true,
+    "evidence": "block 5A/6A Socket (Trimmer) on Electrical sheet + nearby text Parsed from SB callouts: Socket (TRIMMER)",
+    "confidence": 0.95
+  },
+  "b85bc7462ed7ecf795a6f074": {
+    "material_name": "Speaker Switch",
+    "category": "Electrical",
+    "spec": "Speaker Switch/Point",
+    "is_material": true,
+    "evidence": "block Modular Switch / Socket (Speaker Point) + legend text Switchboard callouts on plan + nearby text Parsed from SB callouts: Switch (Speaker)",
+    "confidence": 0.95
+  },
+  "1eaa937fd610d7929d84008b": {
+    "material_name": "Door",
+    "category": "Doors & Windows",
+    "spec": "D1 (~1.07 m wide)",
+    "is_material": true,
+    "evidence": "block DOOR 1 (D1) + nearby text Tag D1; spec D1 (~1.07 m wide)",
+    "confidence": 0.95
+  },
+  "2610b9e341d21525f285df54": {
+    "material_name": "Door",
+    "category": "Doors & Windows",
+    "spec": "D3 (~0.92 m wide)",
+    "is_material": true,
+    "evidence": "block DOOR 1 (D3) + nearby text Tag D3; spec D3 (~0.92 m wide)",
+    "confidence": 0.98
+  },
+  "9e9187dbd4601fcb0c92b12b": {
+    "material_name": "Light Fixture",
+    "category": "Electrical",
+    "spec": "0.19m x 0.19m",
+    "is_material": true,
+    "evidence": "block light + nearby text TOI.8; spec 0.19m x 0.19m",
+    "confidence": 0.95
+  }
+}

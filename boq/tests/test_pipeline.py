@@ -446,7 +446,12 @@ items:
     assert d2_priced.brand == "CustomBrandOverride"  # Drawing/override brand beats rate_master brand (Greenply)
     lamp_priced = next(r for r in priced if r.block_name == "LAMP")
     assert lamp_priced.unit_price_inr == 650.0
+    assert "Assumed / Sample" in lamp_priced.brand
+    assert "Sample / Assumed" in lamp_priced.availability_status
     assert any(r.availability_status == "Not found" and r.unit_price_inr is None for r in priced)
+
+    # Every uncounted INSERT on approved sheet (e.g. LOGO_MARK, *U12) must appear in Needs Review with reason
+    assert any(nr.slot == "uncounted_block" and "LOGO_MARK" in nr.item for nr in report.needs_review)
 
     out_xlsx = tmp_path / "boq.xlsx"
     export_boq_workbook(
@@ -577,9 +582,14 @@ def _build_synthetic_boq_artifacts(
         )
 
     last_item_row = len(rows_spec) + 1
-    cats = ["Doors & Windows", "Masonry & Walls", "Plumbing & Sanitary", "Electrical"]
+    cats = [
+        ("Doors & Windows", "Nos"),
+        ("Masonry & Walls", "m"),
+        ("Plumbing & Sanitary", "Nos"),
+        ("Electrical", "Nos"),
+    ]
     sub_start = last_item_row + 2
-    for idx, cat in enumerate(cats):
+    for idx, (cat, cunit) in enumerate(cats):
         cr = sub_start + idx
         ws_boq.append(
             [
@@ -589,10 +599,10 @@ def _build_synthetic_boq_artifacts(
                 cat,
                 f"{cat} Subtotal",
                 "Summary",
-                "Various",
+                "Various (Assumed / Sample)",
                 "Live SUMIF",
                 f'=SUMIF($D$2:$D${last_item_row},D{cr},$I$2:$I${last_item_row})',
-                "Mixed",
+                cunit,
                 "N/A (Subtotal)",
                 f'=SUMIF($D$2:$D${last_item_row},D{cr},$L$2:$L${last_item_row})',
                 f'=COUNTIFS($D$2:$D${last_item_row},D{cr},$M$2:$M${last_item_row},"Not found")',
@@ -608,9 +618,9 @@ def _build_synthetic_boq_artifacts(
             "ALL CATEGORIES",
             "GRAND TOTAL (INR)",
             "Workbook Total",
-            "Various",
+            "Various (Assumed / Sample)",
             "Live SUM",
-            f"=SUM(I{sub_start}:I{sub_end})",
+            "N/A (Mixed units)",
             "Mixed",
             "N/A (Total)",
             f"=SUM(L{sub_start}:L{sub_end})",
@@ -726,6 +736,7 @@ def test_validate_boq_workbook_passes_and_samples_traceability(tmp_path: Path) -
         ("missing_sheet", "Required sheets present"),
         ("empty_boq_cell", "Zero silently empty BOQ data cells"),
         ("broken_formula", "Live Excel formulas on Amount/Subtotals/Total"),
+        ("mixed_unit_total_qty", "No mixed-unit total quantity"),
         ("nonzero_unaccounted", "100% Entity Reconciliation (unaccounted=0)"),
     ],
 )
@@ -734,7 +745,7 @@ def test_validate_boq_workbook_failure_cases(
     mutation: str,
     expected_failed_check: str,
 ) -> None:
-    """Verify validate_boq_workbook flags missing sheets, empty cells, broken formulas, and unaccounted entities."""
+    """Verify validate_boq_workbook flags missing sheets, empty cells, broken formulas, mixed-unit total qty, and unaccounted entities."""
     xlsx_path, meas_path = _build_synthetic_boq_artifacts(
         tmp_path,
         unaccounted_count=3 if mutation == "nonzero_unaccounted" else 0,
@@ -747,6 +758,9 @@ def test_validate_boq_workbook_failure_cases(
             wb["BOQ"].cell(row=2, column=7).value = ""
         elif mutation == "broken_formula":
             wb["BOQ"].cell(row=2, column=12).value = 85000.0
+        elif mutation == "mixed_unit_total_qty":
+            tot_row = next(r for r in range(2, wb["BOQ"].max_row + 1) if wb["BOQ"].cell(row=r, column=1).value == "TOTAL")
+            wb["BOQ"].cell(row=tot_row, column=9).value = "=SUM(I15:I18)"
         wb.save(xlsx_path)
         wb.close()
 
@@ -980,5 +994,117 @@ def test_app_helpers_discover_and_sanitize(tmp_path: Path) -> None:
     )
     assert run_dir2 != run_dir
     assert target_input2.suffix == ".dwg"
+
+
+def test_tag_fallback_aliases_walls_partial_mixed_units_and_uncounted(tmp_path: Path) -> None:
+    """Verify fixes 1-6: tag-based W/V fallback, block_aliases non-overlap, partial walls, no mixed-unit total, assumed/sample labels, uncounted blocks."""
+    dxf_path = tmp_path / "fixes_check.dxf"
+    doc = ezdxf.new("R2018")
+    doc.header["$INSUNITS"] = 1
+    msp = doc.modelspace()
+
+    s_blk = doc.blocks.new("S")
+    s_blk.add_circle((0, 0), radius=4.0)
+    b27_blk = doc.blocks.new("27")
+    b27_blk.add_circle((0, 0), radius=4.0)
+    extra_blk = doc.blocks.new("SOFA_BG")
+    extra_blk.add_lwpolyline([(0, 0), (20, 0), (20, 10), (0, 10)], close=True)
+    tag_blk = doc.blocks.new("TAG_OPEN")
+    tag_blk.add_circle((0, 0), radius=3.0)
+    tag_blk.add_attdef("TAG", (0, 0))
+
+    # Sheet S01: 400 x 600 in
+    msp.add_lwpolyline([(0, 0), (400, 0), (400, 600), (0, 600)], close=True)
+    msp.add_blockref("S", (80, 120))
+    msp.add_blockref("27", (220, 120))  # 140 in away -> non-overlapping alias -> 2 showers total
+    msp.add_blockref("SOFA_BG", (120, 220))  # uncounted context block -> Needs Review
+    msp.add_blockref("TAG_OPEN", (100, 350)).add_attrib("TAG", "W1", (100, 350))
+    msp.add_blockref("TAG_OPEN", (160, 350)).add_attrib("TAG", "W1", (160, 350))
+    msp.add_blockref("TAG_OPEN", (220, 350)).add_attrib("TAG", "V", (220, 350))
+    # Paired parallel 5" wall (100 in = 2.54 m) so workbook has mixed units (Nos + m) + DIMENSION for unit check
+    msp.add_line((60, 420), (160, 420), dxfattribs={"layer": "0"})
+    msp.add_line((60, 425), (160, 425), dxfattribs={"layer": "0"})
+    dim = msp.add_linear_dim(base=(60, 400), p1=(60, 420), p2=(160, 420))
+    dim.render()
+    doc.saveas(str(dxf_path))
+
+    cfg = {
+        "sheets": {
+            "floor_display_names": {"first_floor": "First Floor"},
+            "approved_sources": {
+                "first_floor": {
+                    "plumbing": [{"sheet_id": "S01"}],
+                    "windows": [{"sheet_id": "S01", "include_blocks": ["wind"], "tag_prefixes": ["W"], "allow_tag_fallback": True}],
+                    "ventilators": [{"sheet_id": "S01", "include_blocks": ["vent"], "tag_prefixes": ["V"], "allow_tag_fallback": True}],
+                    "walls": [{"sheet_id": "S01", "wall_layers": ["0"]}],
+                }
+            },
+        },
+        "extraction": {
+            "tag_blocks": ["TAG_OPEN"],
+            "furniture_context_blocks": ["SOFA_BG"],
+            "block_aliases": {"plumbing": {"27": "S"}},
+            "slot_block_allowlist": {"plumbing": ["S"], "windows": ["wind"], "ventilators": ["vent"]},
+            "duplicate_overlap_tolerance_in": 1.0,
+            "units": {"expected_insunits": 1, "to_meters": 0.0254},
+        },
+        "output": {"cache_dir": str(tmp_path / "cache")},
+    }
+
+    sheets = detect_sheets(doc)
+    assign = assign_entities_to_sheets(doc, sheets)
+    ext = extract_approved_sheets(doc, assign, sheets, cfg)
+    rep = measure_approved_sheets(doc, assign, sheets, ext, cfg)
+
+    # Alias 27->S merged without overlap
+    shower = next(it for it in rep.items if it.slot == "plumbing")
+    assert shower.quantity == 2.0
+    assert shower.block_name == "S + 27"
+    assert any(ov.get("status") == "NO_OVERLAP" and ov.get("min_distance_in") == 140.0 for ov in rep.overlay_checks)
+
+    # Tag-based windows & ventilators marked 'tag-based, verify'
+    w_row = next(it for it in rep.items if it.slot == "windows")
+    v_row = next(it for it in rep.items if it.slot == "ventilators")
+    assert w_row.quantity == 2.0
+    assert "tag-based, verify" in w_row.resolved_name and "tag-based, verify" in w_row.working
+    assert v_row.quantity == 1.0
+    assert "tag-based, verify" in v_row.resolved_name
+
+    # Wall marked 'partial'
+    wall_row = next(it for it in rep.items if it.slot == "walls")
+    assert wall_row.working.startswith("partial:")
+    assert "partial" in wall_row.spec_hint
+
+    # Uncounted SOFA_BG block listed in Needs Review with reason
+    assert any(nr.slot == "uncounted_block" and "SOFA_BG" in nr.item for nr in rep.needs_review)
+    assert rep.reconciliations[0].unaccounted_count == 0
+
+    # Export & verify no mixed-unit TOTAL quantity + Assumed/Sample labels
+    ov_path = Path(__file__).resolve().parent.parent / "overrides.yaml"
+    cls_map = classify_measured_items(rep.items, cfg, llm=_make_fake_llm({}), overrides_path=ov_path, output_dir=tmp_path / "out")
+    rm_path = tmp_path / "rm.xlsx"
+    priced = price_items(rep.items, cls_map, rate_master_path=rm_path, fuzzy_threshold=72.0)
+    assert all("Assumed / Sample" in r.brand for r in priced if r.unit_price_inr is not None)
+    assert all("Sample / Assumed" in r.availability_status for r in priced if r.unit_price_inr is not None)
+
+    out_xlsx = tmp_path / "fixes_boq.xlsx"
+    export_boq_workbook(
+        out_xlsx,
+        priced_rows=priced,
+        measurement_report=rep,
+        classifications=cls_map,
+        run_metadata={"input_file": str(dxf_path), "dxf_file": str(dxf_path), "llm_model": "fake-qwen", "rate_master_path": str(rm_path)},
+    )
+    wb = load_workbook(out_xlsx, data_only=False)
+    ws_boq = wb["BOQ"]
+    tot_r = next(r for r in range(2, ws_boq.max_row + 1) if ws_boq.cell(row=r, column=1).value == "TOTAL")
+    assert ws_boq.cell(row=tot_r, column=9).value == "N/A (Mixed units)"
+    assert ws_boq.cell(row=tot_r, column=10).value == "Mixed"
+    wb.close()
+
+    meas_json = tmp_path / "meas.json"
+    meas_json.write_text(json.dumps({"reconciliations": [{"sheet_id": "S01", "unaccounted_count": 0}]}), encoding="utf-8")
+    vrep = validate_boq_workbook(out_xlsx, meas_json)
+    assert vrep.passed is True, vrep.checks
 
 

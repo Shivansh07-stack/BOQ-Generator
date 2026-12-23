@@ -60,6 +60,21 @@
         "within_18in": 23
       },
       "status": "OK"
+    },
+    {
+      "base_sheet_id": "S23",
+      "overlay_sheet_id": "S23 (27->S)",
+      "anchor_block": "S",
+      "base_compare_block": "S",
+      "base_count": 2,
+      "target_block": "27",
+      "target_count": 2,
+      "max_anchor_residual_in": 0.0,
+      "min_distance_in": 418.27,
+      "coincident": {
+        "within_1in": 0
+      },
+      "status": "NO_OVERLAP"
     }
   ],
   "items": [
@@ -149,23 +164,25 @@
       "floor": "Ground Floor",
       "sheet_id": "S23",
       "slot": "plumbing",
-      "block_name": "S",
-      "resolved_name": "S",
+      "block_name": "S + 27",
+      "resolved_name": "S + 27",
       "layer": "0",
       "measurement_kind": "count",
-      "quantity": 2.0,
+      "quantity": 4.0,
       "unit": "Nos",
-      "working": "2 S blocks = 2 Nos",
+      "working": "4 shower blocks (2 S + 2 27 [alias->S via config.yaml]; 0 overlaps, min sep 418.27 in) = 4 Nos",
       "handles": [
         "52BC0",
-        "52BC3"
+        "52BC3",
+        "529DD",
+        "529E3"
       ],
       "nearby_texts": [
         "TOI.1"
       ],
       "legend_text": "",
       "spec_hint": "0.47m x 0.26m",
-      "raw_quantity": 2.0,
+      "raw_quantity": 4.0,
       "duplicate_handles": []
     },
     {
@@ -390,7 +407,7 @@
       "measurement_kind": "wall_centreline",
       "quantity": 24.89,
       "unit": "m",
-      "working": "7 parallel LINE pairs = 24.89 m centreline (avg wall thickness 127mm (~5.0 in))",
+      "working": "partial: 7 parallel LINE pairs = 24.89 m centreline (avg wall thickness 127mm (~5.0 in))",
       "handles": [
         "5289E",
         "528A0",
@@ -409,10 +426,11 @@
       ],
       "nearby_texts": [
         "Ground Floor Brickwork Plan",
+        "partial",
         "127mm (~5.0 in)"
       ],
       "legend_text": "",
-      "spec_hint": "127mm (~5.0 in)",
+      "spec_hint": "partial, 127mm (~5.0 in)",
       "raw_quantity": null,
       "duplicate_handles": []
     },
@@ -1362,17 +1380,101 @@
       "duplicate_handles": []
     },
     {
+      "item_id": "S33__windows__tag_W",
+      "floor": "First Floor",
+      "sheet_id": "S33",
+      "slot": "windows",
+      "block_name": "door tag 50 (W) [tag-based, verify]",
+      "resolved_name": "Window (W) [tag-based, verify]",
+      "layer": "TAG",
+      "measurement_kind": "count",
+      "quantity": 1.0,
+      "unit": "Nos",
+      "working": "tag-based, verify: 1 unique W tag(s) (0 INSERT blocks on S33) = 1 Nos",
+      "handles": [
+        "5AB57"
+      ],
+      "nearby_texts": [
+        "Tag W",
+        "tag-based, verify"
+      ],
+      "legend_text": "",
+      "spec_hint": "W (tag-based, verify)",
+      "raw_quantity": 1.0,
+      "duplicate_handles": []
+    },
+    {
+      "item_id": "S33__windows__tag_W1",
+      "floor": "First Floor",
+      "sheet_id": "S33",
+      "slot": "windows",
+      "block_name": "door tag 50 (W1) [tag-based, verify]",
+      "resolved_name": "Window (W1) [tag-based, verify]",
+      "layer": "TAG",
+      "measurement_kind": "count",
+      "quantity": 6.0,
+      "unit": "Nos",
+      "working": "tag-based, verify: 6 unique W1 tag(s) (0 INSERT blocks on S33) = 6 Nos",
+      "handles": [
+        "5AA7C",
+        "5AA7F",
+        "5AABD",
+        "5AAC0",
+        "5AADE",
+        "5AB75"
+      ],
+      "nearby_texts": [
+        "Tag W1",
+        "tag-based, verify"
+      ],
+      "legend_text": "",
+      "spec_hint": "W1 (tag-based, verify)",
+      "raw_quantity": 6.0,
+      "duplicate_handles": []
+    },
+    {
+      "item_id": "S33__ventilators__tag_V",
+      "floor": "First Floor",
+      "sheet_id": "S33",
+      "slot": "ventilators",
+      "block_name": "door tag 50 (V) [tag-based, verify]",
+      "resolved_name": "Ventilator (V) [tag-based, verify]",
+      "layer": "TAG",
+      "measurement_kind": "count",
+      "quantity": 8.0,
+      "unit": "Nos",
+      "working": "tag-based, verify: 8 unique V tag(s) (0 INSERT blocks on S33) = 8 Nos",
+      "handles": [
+        "5AA82",
+        "5AA85",
+        "5AACD",
+        "5AAD0",
+        "5AAE1",
+        "5AB68",
+        "5AB6F",
+        "5AB7E"
+      ],
+      "nearby_texts": [
+        "Tag V",
+        "tag-based, verify"
+      ],
+      "legend_text": "",
+      "spec_hint": "V (tag-based, verify)",
+      "raw_quantity": 8.0,
+      "duplicate_handles": []
+    },
+    {
       "item_id": "S33__walls__Full_Brick_Masonry_Wall_230mm_9_10_in_",
       "floor": "First Floor",
       "sheet_id": "S33",
       "slot": "walls",
       "block_name": "Full-Brick Masonry Wall (~230mm / 9-10 in)",
-      "resolved_name": "Full-Brick Masonry Wall (~230mm / 9-10 in)",
+      "resolved_name": "Full-Brick Masonry Wall (~230mm / 9-10 in) \u2014 thickness uncertain (avg 169mm)",
       "layer": "0",
       "measurement_kind": "wall_centreline",
       "quantity": 3.81,
       "unit": "m",
-      "working": "3 parallel LINE pairs = 3.81 m centreline (avg wall thickness 169mm (~6.7 in))",
+      "working": "partial, thickness uncertain (avg 169mm / ~6.7 in): 3 parallel LINE pairs = 3.81 m centreline",
       "handles": [
         "5AA51",
         "5AB7C",
@@ -1383,10 +1485,11 @@
       ],
       "nearby_texts": [
         "First Floor Brickwork Plan",
+        "partial",
         "169mm (~6.7 in)"
       ],
       "legend_text": "",
-      "spec_hint": "169mm (~6.7 in)",
+      "spec_hint": "partial, thickness uncertain (avg 169mm / ~6.7 in)",
       "raw_quantity": null,
       "duplicate_handles": []
     },
@@ -1401,7 +1504,7 @@
       "measurement_kind": "wall_centreline",
       "quantity": 45.76,
       "unit": "m",
-      "working": "18 parallel LINE pairs = 45.76 m centreline (avg wall thickness 123mm (~4.8 in))",
+      "working": "partial: 18 parallel LINE pairs = 45.76 m centreline (avg wall thickness 123mm (~4.8 in))",
       "handles": [
         "5AA12",
         "5AA14",
@@ -1442,10 +1545,11 @@
       ],
       "nearby_texts": [
         "First Floor Brickwork Plan",
+        "partial",
         "123mm (~4.8 in)"
       ],
       "legend_text": "",
-      "spec_hint": "123mm (~4.8 in)",
+      "spec_hint": "partial, 123mm (~4.8 in)",
       "raw_quantity": null,
       "duplicate_handles": []
     },
@@ -2553,17 +2657,105 @@
       "duplicate_handles": []
     },
     {
+      "item_id": "S44__windows__tag_W",
+      "floor": "Second Floor",
+      "sheet_id": "S44",
+      "slot": "windows",
+      "block_name": "door tag 50 (W) [tag-based, verify]",
+      "resolved_name": "Window (W) [tag-based, verify]",
+      "layer": "TAG",
+      "measurement_kind": "count",
+      "quantity": 2.0,
+      "unit": "Nos",
+      "working": "tag-based, verify: 2 unique W tag(s) (0 INSERT blocks on S44) = 2 Nos",
+      "handles": [
+        "5C986",
+        "5CA84"
+      ],
+      "nearby_texts": [
+        "Tag W",
+        "tag-based, verify"
+      ],
+      "legend_text": "",
+      "spec_hint": "W (tag-based, verify)",
+      "raw_quantity": 2.0,
+      "duplicate_handles": []
+    },
+    {
+      "item_id": "S44__windows__tag_W1",
+      "floor": "Second Floor",
+      "sheet_id": "S44",
+      "slot": "windows",
+      "block_name": "door tag 50 (W1) [tag-based, verify]",
+      "resolved_name": "Window (W1) [tag-based, verify]",
+      "layer": "TAG",
+      "measurement_kind": "count",
+      "quantity": 6.0,
+      "unit": "Nos",
+      "working": "tag-based, verify: 6 unique W1 tag(s) (0 INSERT blocks on S44) = 6 Nos",
+      "handles": [
+        "5C8B4",
+        "5C8B7",
+        "5C8F6",
+        "5C8F9",
+        "5C917",
+        "5C9A2"
+      ],
+      "nearby_texts": [
+        "Tag W1",
+        "tag-based, verify"
+      ],
+      "legend_text": "",
+      "spec_hint": "W1 (tag-based, verify)",
+      "raw_quantity": 6.0,
+      "duplicate_handles": []
+    },
+    {
+      "item_id": "S44__ventilators__tag_V",
+      "floor": "Second Floor",
+      "sheet_id": "S44",
+      "slot": "ventilators",
+      "block_name": "door tag 50 (V) [tag-based, verify]",
+      "resolved_name": "Ventilator (V) [tag-based, verify]",
+      "layer": "TAG",
+      "measurement_kind": "count",
+      "quantity": 9.0,
+      "unit": "Nos",
+      "working": "tag-based, verify: 9 unique V tag(s) (0 INSERT blocks on S44; 1 coincident duplicate stamp(s) ['5CA4C'] omitted) = 9 Nos",
+      "handles": [
+        "5C8BA",
+        "5C8BD",
+        "5C906",
+        "5C909",
+        "5C91A",
+        "5C995",
+        "5C99C",
+        "5C9AB",
+        "5CA56"
+      ],
+      "nearby_texts": [
+        "Tag V",
+        "tag-based, verify"
+      ],
+      "legend_text": "",
+      "spec_hint": "V (tag-based, verify)",
+      "raw_quantity": 10.0,
+      "duplicate_handles": [
+        "5CA4C"
+      ]
+    },
+    {
       "item_id": "S44__walls__Full_Brick_Masonry_Wall_230mm_9_10_in_",
       "floor": "Second Floor",
       "sheet_id": "S44",
       "slot": "walls",
       "block_name": "Full-Brick Masonry Wall (~230mm / 9-10 in)",
-      "resolved_name": "Full-Brick Masonry Wall (~230mm / 9-10 in)",
+      "resolved_name": "Full-Brick Masonry Wall (~230mm / 9-10 in) \u2014 thickness uncertain (avg 169mm)",
       "layer": "0",
       "measurement_kind": "wall_centreline",
       "quantity": 5.16,
       "unit": "m",
-      "working": "5 parallel LINE pairs = 5.16 m centreline (avg wall thickness 169mm (~6.7 in))",
+      "working": "partial, thickness uncertain (avg 169mm / ~6.7 in): 5 parallel LINE pairs = 5.16 m centreline",
       "handles": [
         "5C889",
         "5CA4A",
@@ -2578,10 +2770,11 @@
       ],
       "nearby_texts": [
         "Second Floor Brickwork Plan",
+        "partial",
         "169mm (~6.7 in)"
       ],
       "legend_text": "",
-      "spec_hint": "169mm (~6.7 in)",
+      "spec_hint": "partial, thickness uncertain (avg 169mm / ~6.7 in)",
       "raw_quantity": null,
       "duplicate_handles": []
     },
@@ -2596,7 +2789,7 @@
       "measurement_kind": "wall_centreline",
       "quantity": 49.6,
       "unit": "m",
-      "working": "19 parallel LINE pairs = 49.60 m centreline (avg wall thickness 122mm (~4.8 in))",
+      "working": "partial: 19 parallel LINE pairs = 49.60 m centreline (avg wall thickness 122mm (~4.8 in))",
       "handles": [
         "5C84B",
         "5C84E",
@@ -2639,10 +2832,11 @@
       ],
       "nearby_texts": [
         "Second Floor Brickwork Plan",
+        "partial",
         "122mm (~4.8 in)"
       ],
       "legend_text": "",
-      "spec_hint": "122mm (~4.8 in)",
+      "spec_hint": "partial, 122mm (~4.8 in)",
       "raw_quantity": null,
       "duplicate_handles": []
     },
@@ -3741,17 +3935,105 @@
       "duplicate_handles": []
     },
     {
+      "item_id": "S53__windows__tag_W",
+      "floor": "Third Floor",
+      "sheet_id": "S53",
+      "slot": "windows",
+      "block_name": "door tag 50 (W) [tag-based, verify]",
+      "resolved_name": "Window (W) [tag-based, verify]",
+      "layer": "TAG",
+      "measurement_kind": "count",
+      "quantity": 2.0,
+      "unit": "Nos",
+      "working": "tag-based, verify: 2 unique W tag(s) (0 INSERT blocks on S53) = 2 Nos",
+      "handles": [
+        "5E893",
+        "5E928"
+      ],
+      "nearby_texts": [
+        "Tag W",
+        "tag-based, verify"
+      ],
+      "legend_text": "",
+      "spec_hint": "W (tag-based, verify)",
+      "raw_quantity": 2.0,
+      "duplicate_handles": []
+    },
+    {
+      "item_id": "S53__windows__tag_W1",
+      "floor": "Third Floor",
+      "sheet_id": "S53",
+      "slot": "windows",
+      "block_name": "door tag 50 (W1) [tag-based, verify]",
+      "resolved_name": "Window (W1) [tag-based, verify]",
+      "layer": "TAG",
+      "measurement_kind": "count",
+      "quantity": 6.0,
+      "unit": "Nos",
+      "working": "tag-based, verify: 6 unique W1 tag(s) (0 INSERT blocks on S53) = 6 Nos",
+      "handles": [
+        "5E7C4",
+        "5E7C7",
+        "5E807",
+        "5E80A",
+        "5E827",
+        "5E8AD"
+      ],
+      "nearby_texts": [
+        "Tag W1",
+        "tag-based, verify"
+      ],
+      "legend_text": "",
+      "spec_hint": "W1 (tag-based, verify)",
+      "raw_quantity": 6.0,
+      "duplicate_handles": []
+    },
+    {
+      "item_id": "S53__ventilators__tag_V",
+      "floor": "Third Floor",
+      "sheet_id": "S53",
+      "slot": "ventilators",
+      "block_name": "door tag 50 (V) [tag-based, verify]",
+      "resolved_name": "Ventilator (V) [tag-based, verify]",
+      "layer": "TAG",
+      "measurement_kind": "count",
+      "quantity": 9.0,
+      "unit": "Nos",
+      "working": "tag-based, verify: 9 unique V tag(s) (0 INSERT blocks on S53; 1 coincident duplicate stamp(s) ['5E905'] omitted) = 9 Nos",
+      "handles": [
+        "5E7CA",
+        "5E7CD",
+        "5E817",
+        "5E81A",
+        "5E82A",
+        "5E8A0",
+        "5E8A7",
+        "5E8B6",
+        "5E90F"
+      ],
+      "nearby_texts": [
+        "Tag V",
+        "tag-based, verify"
+      ],
+      "legend_text": "",
+      "spec_hint": "V (tag-based, verify)",
+      "raw_quantity": 10.0,
+      "duplicate_handles": [
+        "5E905"
+      ]
+    },
+    {
       "item_id": "S53__walls__Full_Brick_Masonry_Wall_230mm_9_10_in_",
       "floor": "Third Floor",
       "sheet_id": "S53",
       "slot": "walls",
       "block_name": "Full-Brick Masonry Wall (~230mm / 9-10 in)",
-      "resolved_name": "Full-Brick Masonry Wall (~230mm / 9-10 in)",
+      "resolved_name": "Full-Brick Masonry Wall (~230mm / 9-10 in) \u2014 thickness uncertain (avg 169mm)",
       "layer": "0",
       "measurement_kind": "wall_centreline",
       "quantity": 5.16,
       "unit": "m",
-      "working": "5 parallel LINE pairs = 5.16 m centreline (avg wall thickness 169mm (~6.7 in))",
+      "working": "partial, thickness uncertain (avg 169mm / ~6.7 in): 5 parallel LINE pairs = 5.16 m centreline",
       "handles": [
         "5E799",
         "5E903",
@@ -3766,10 +4048,11 @@
       ],
       "nearby_texts": [
         "Third Floor Brickwork Plan",
+        "partial",
         "169mm (~6.7 in)"
       ],
       "legend_text": "",
-      "spec_hint": "169mm (~6.7 in)",
+      "spec_hint": "partial, thickness uncertain (avg 169mm / ~6.7 in)",
       "raw_quantity": null,
       "duplicate_handles": []
     },
@@ -3784,7 +4067,7 @@
       "measurement_kind": "wall_centreline",
       "quantity": 45.59,
       "unit": "m",
-      "working": "18 parallel LINE pairs = 45.59 m centreline (avg wall thickness 121mm (~4.8 in))",
+      "working": "partial: 18 parallel LINE pairs = 45.59 m centreline (avg wall thickness 121mm (~4.8 in))",
       "handles": [
         "5E766",
         "5E768",
@@ -3825,10 +4108,11 @@
       ],
       "nearby_texts": [
         "Third Floor Brickwork Plan",
+        "partial",
         "121mm (~4.8 in)"
       ],
       "legend_text": "",
-      "spec_hint": "121mm (~4.8 in)",
+      "spec_hint": "partial, 121mm (~4.8 in)",
       "raw_quantity": null,
       "duplicate_handles": []
     }
@@ -3961,7 +4245,7 @@
       "floor": "Ground Floor",
       "sheet_id": "S23",
       "slot": "walls",
-      "item": "Ground Floor Brickwork Wall Coverage Caveat",
+      "item": "Ground Floor Brickwork Wall Coverage Caveat (partial)",
       "reason": "Partial wall geometry: 7 parallel LINE pairs (24.89 m) measured; 12 disjoint ANSI32/ANSI37 masonry hatches excluded to prevent double counting",
       "handles": [
         "5289E",
@@ -4160,8 +4444,8 @@
       "floor": "First Floor",
       "sheet_id": "S33",
       "slot": "windows",
-      "item": "First Floor Windows block/tag check",
-      "reason": "Block count vs tag mismatch: 0 blocks vs 7 unique W tags (openings drawn as exploded wall linework rather than INSERT blocks); tags={'W1': 6, 'W': 1}",
+      "item": "First Floor Windows block/tag check (tag-based, verify)",
+      "reason": "tag-based, verify: BOQ quantity counted from 7 unique W tags (0 INSERT blocks on S33; 0 blocks vs 7 unique W tags (openings drawn as exploded wall linework rather than INSERT blocks)); tags={'W1': 6, 'W': 1}",
       "handles": [
         "5AA7C",
         "5AA7F",
@@ -4176,8 +4460,8 @@
       "floor": "First Floor",
       "sheet_id": "S33",
       "slot": "ventilators",
-      "item": "First Floor Ventilators block/tag check",
-      "reason": "Block count vs tag mismatch: 0 blocks vs 8 unique V tags (openings drawn as exploded wall linework rather than INSERT blocks); tags={'V': 8}",
+      "item": "First Floor Ventilators block/tag check (tag-based, verify)",
+      "reason": "tag-based, verify: BOQ quantity counted from 8 unique V tags (0 INSERT blocks on S33; 0 blocks vs 8 unique V tags (openings drawn as exploded wall linework rather than INSERT blocks)); tags={'V': 8}",
       "handles": [
         "5AA82",
         "5AA85",
@@ -4193,8 +4477,8 @@
       "floor": "First Floor",
       "sheet_id": "S33",
       "slot": "walls",
-      "item": "First Floor Brickwork Wall Coverage Caveat",
-      "reason": "Partial wall geometry: 21 parallel LINE pairs (49.57 m) measured; 15 disjoint ANSI32/ANSI37 masonry hatches excluded to prevent double counting",
+      "item": "First Floor Brickwork Wall Coverage Caveat (partial)",
+      "reason": "Partial wall geometry: 21 parallel LINE pairs (49.57 m) measured; 15 disjoint ANSI32/ANSI37 masonry hatches excluded to prevent double counting. Investigation of 169mm (6.67 in) Full-Brick avg: at the 10-in front facade W/V window openings, 2 inner glazing lines sit at 10/3=3.33 in steps (< 3.54 in min bound), causing pairing across 2 steps = 6.67 in (169mm > 6.5 in cutoff)",
       "handles": [
         "5AA51",
         "5AB7C",
@@ -4403,8 +4687,8 @@
       "floor": "Second Floor",
       "sheet_id": "S44",
       "slot": "windows",
-      "item": "Second Floor Windows block/tag check",
-      "reason": "Block count vs tag mismatch: 0 blocks vs 8 unique W tags (openings drawn as exploded wall linework rather than INSERT blocks); tags={'W1': 6, 'W': 2}",
+      "item": "Second Floor Windows block/tag check (tag-based, verify)",
+      "reason": "tag-based, verify: BOQ quantity counted from 8 unique W tags (0 INSERT blocks on S44; 0 blocks vs 8 unique W tags (openings drawn as exploded wall linework rather than INSERT blocks)); tags={'W1': 6, 'W': 2}",
       "handles": [
         "5C8B4",
         "5C8B7",
@@ -4420,8 +4704,8 @@
       "floor": "Second Floor",
       "sheet_id": "S44",
       "slot": "ventilators",
-      "item": "Second Floor Ventilators block/tag check",
-      "reason": "Block count vs tag mismatch: 0 blocks vs 9 unique V tags (1 coincident duplicate tag stamp(s) omitted: ['5CA4C']) (openings drawn as exploded wall linework rather than INSERT blocks); tags={'V': 9}",
+      "item": "Second Floor Ventilators block/tag check (tag-based, verify)",
+      "reason": "tag-based, verify: BOQ quantity counted from 9 unique V tags (0 INSERT blocks on S44; 0 blocks vs 9 unique V tags (1 coincident duplicate tag stamp(s) omitted: ['5CA4C']) (openings drawn as exploded wall linework rather than INSERT blocks)); tags={'V': 9}",
       "handles": [
         "5C8BA",
         "5C8BD",
@@ -4438,8 +4722,8 @@
       "floor": "Second Floor",
       "sheet_id": "S44",
       "slot": "walls",
-      "item": "Second Floor Brickwork Wall Coverage Caveat",
-      "reason": "Partial wall geometry: 24 parallel LINE pairs (54.76 m) measured; 10 disjoint ANSI32/ANSI37 masonry hatches excluded to prevent double counting",
+      "item": "Second Floor Brickwork Wall Coverage Caveat (partial)",
+      "reason": "Partial wall geometry: 24 parallel LINE pairs (54.76 m) measured; 10 disjoint ANSI32/ANSI37 masonry hatches excluded to prevent double counting. Investigation of 169mm (6.67 in) Full-Brick avg: at the 10-in front facade W/V window openings, 2 inner glazing lines sit at 10/3=3.33 in steps (< 3.54 in min bound), causing pairing across 2 steps = 6.67 in (169mm > 6.5 in cutoff)",
       "handles": [
         "5C889",
         "5CA4A",
@@ -4652,8 +4936,8 @@
       "floor": "Third Floor",
       "sheet_id": "S53",
       "slot": "windows",
-      "item": "Third Floor Windows block/tag check",
-      "reason": "Block count vs tag mismatch: 0 blocks vs 8 unique W tags (openings drawn as exploded wall linework rather than INSERT blocks); tags={'W1': 6, 'W': 2}",
+      "item": "Third Floor Windows block/tag check (tag-based, verify)",
+      "reason": "tag-based, verify: BOQ quantity counted from 8 unique W tags (0 INSERT blocks on S53; 0 blocks vs 8 unique W tags (openings drawn as exploded wall linework rather than INSERT blocks)); tags={'W1': 6, 'W': 2}",
       "handles": [
         "5E7C4",
         "5E7C7",
@@ -4669,8 +4953,8 @@
       "floor": "Third Floor",
       "sheet_id": "S53",
       "slot": "ventilators",
-      "item": "Third Floor Ventilators block/tag check",
-      "reason": "Block count vs tag mismatch: 0 blocks vs 9 unique V tags (1 coincident duplicate tag stamp(s) omitted: ['5E905']) (openings drawn as exploded wall linework rather than INSERT blocks); tags={'V': 9}",
+      "item": "Third Floor Ventilators block/tag check (tag-based, verify)",
+      "reason": "tag-based, verify: BOQ quantity counted from 9 unique V tags (0 INSERT blocks on S53; 0 blocks vs 9 unique V tags (1 coincident duplicate tag stamp(s) omitted: ['5E905']) (openings drawn as exploded wall linework rather than INSERT blocks)); tags={'V': 9}",
       "handles": [
         "5E7CA",
         "5E7CD",
@@ -4687,8 +4971,8 @@
       "floor": "Third Floor",
       "sheet_id": "S53",
       "slot": "walls",
-      "item": "Third Floor Brickwork Wall Coverage Caveat",
-      "reason": "Partial wall geometry: 23 parallel LINE pairs (50.75 m) measured; 10 disjoint ANSI32/ANSI37 masonry hatches excluded to prevent double counting",
+      "item": "Third Floor Brickwork Wall Coverage Caveat (partial)",
+      "reason": "Partial wall geometry: 23 parallel LINE pairs (50.75 m) measured; 10 disjoint ANSI32/ANSI37 masonry hatches excluded to prevent double counting. Investigation of 169mm (6.67 in) Full-Brick avg: at the 10-in front facade W/V window openings, 2 inner glazing lines sit at 10/3=3.33 in steps (< 3.54 in min bound), causing pairing across 2 steps = 6.67 in (169mm > 6.5 in cutoff)",
       "handles": [
         "5E799",
         "5E903",
@@ -4797,6 +5081,2392 @@
       "reason": "Excluded: entity lies outside all indexed sheet borders (verify if orphan/scratch block)",
       "handles": [
         "47DDF"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S23",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: *U797 [ET444] (1 Nos)",
+      "reason": "other_discipline_background (*U797 not in plumbing scope)",
+      "handles": [
+        "529B0"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S23",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: *U799 [table-3] (1 Nos)",
+      "reason": "other_discipline_background (*U799 not in plumbing scope)",
+      "handles": [
+        "529B1"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S23",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C43384E46 [CHAIR6] (1 Nos)",
+      "reason": "furniture_or_non_mep_context (A$C43384E46)",
+      "handles": [
+        "529AF"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S23",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C6670421E (1 Nos)",
+      "reason": "title_block (A$C6670421E)",
+      "handles": [
+        "5296C"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S23",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: AAA (25 Nos)",
+      "reason": "grid_marker (AAA)",
+      "handles": [
+        "5291D",
+        "5291E",
+        "5291F",
+        "52920",
+        "52921",
+        "52922",
+        "52923",
+        "52924",
+        "52925",
+        "52926",
+        "52927",
+        "52928",
+        "52929",
+        "5292A",
+        "5292B",
+        "5292C",
+        "5292D",
+        "5292E",
+        "5292F",
+        "52930",
+        "52931",
+        "52932",
+        "52933",
+        "52934",
+        "52935"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S23",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: BED2 (2 Nos)",
+      "reason": "furniture_or_non_mep_context (BED2)",
+      "handles": [
+        "529B2",
+        "529B3"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S23",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: Kitchen_as_13 (1 Nos)",
+      "reason": "furniture_or_non_mep_context (Kitchen_as_13)",
+      "handles": [
+        "529ED"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S23",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: door tag 50 (14 Nos)",
+      "reason": "Annotation tag block (door/window/ventilator tag stamp repeated on background plan; openings counted on architectural sheet)",
+      "handles": [
+        "52909",
+        "5290C",
+        "5290F",
+        "52912",
+        "5291A",
+        "52992",
+        "529BA",
+        "529BE",
+        "529C2",
+        "529C6",
+        "529CA",
+        "529CE",
+        "529D2",
+        "529D6"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S23",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: logo (1 Nos)",
+      "reason": "title_block (logo)",
+      "handles": [
+        "52967"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S23",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: vftgyuio (2 Nos)",
+      "reason": "furniture_or_non_mep_context (vftgyuio)",
+      "handles": [
+        "529B4",
+        "529B5"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S23",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: zsdfb (2 Nos)",
+      "reason": "furniture_or_non_mep_context (zsdfb)",
+      "handles": [
+        "529DE",
+        "529E4"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S09",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: *U781 [ET444] (1 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['wind'])",
+      "handles": [
+        "51444"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S09",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: *U783 [table-3] (1 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['wind'])",
+      "handles": [
+        "51445"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S09",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: 15PSNK03 (4 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['wind'])",
+      "handles": [
+        "51420",
+        "51428",
+        "5142F",
+        "51435"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S09",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: 27 (4 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['wind'])",
+      "handles": [
+        "51424",
+        "5142C",
+        "51433",
+        "51439"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S09",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C43384E46 [CHAIR6] (1 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['wind'])",
+      "handles": [
+        "51443"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S09",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C6670421E (1 Nos)",
+      "reason": "title_block (A$C6670421E)",
+      "handles": [
+        "51262"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S09",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: BED2 (2 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['wind'])",
+      "handles": [
+        "51441",
+        "51442"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S09",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: GRID (1 Nos)",
+      "reason": "grid_marker (GRID)",
+      "handles": [
+        "514CD"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S09",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: Kitchen_as_13 (1 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['wind'])",
+      "handles": [
+        "5143D"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S09",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: WC (4 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['wind'])",
+      "handles": [
+        "51423",
+        "5142B",
+        "51432",
+        "51438"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S09",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: door tag 50 (14 Nos)",
+      "reason": "Annotation tag block (door/window/ventilator tag stamp repeated on background plan; openings counted on architectural sheet)",
+      "handles": [
+        "51219",
+        "5121C",
+        "5121F",
+        "51222",
+        "51229",
+        "513D3",
+        "513F4",
+        "513F7",
+        "513FB",
+        "513FF",
+        "51411",
+        "51415",
+        "51419",
+        "51447"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S09",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: logo (1 Nos)",
+      "reason": "title_block (logo)",
+      "handles": [
+        "5125D"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S09",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: sink12 (1 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['wind'])",
+      "handles": [
+        "5143E"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S09",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: vftgyuio (2 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['wind'])",
+      "handles": [
+        "5143F",
+        "51440"
+      ]
+    },
+    {
+      "floor": "Ground Floor",
+      "sheet_id": "S09",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: zsdfb (4 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['wind'])",
+      "handles": [
+        "51427",
+        "5142E",
+        "51434",
+        "5143A"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S01",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C6670421E (1 Nos)",
+      "reason": "title_block (A$C6670421E)",
+      "handles": [
+        "33100"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S01",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: AAA (25 Nos)",
+      "reason": "grid_marker (AAA)",
+      "handles": [
+        "33183",
+        "33184",
+        "33185",
+        "33186",
+        "33187",
+        "33188",
+        "33189",
+        "3318A",
+        "3318B",
+        "3318C",
+        "3318D",
+        "3318E",
+        "3318F",
+        "33190",
+        "33191",
+        "33192",
+        "33193",
+        "33194",
+        "33195",
+        "33196",
+        "33197",
+        "33198",
+        "33199",
+        "3319A",
+        "331F2"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S01",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: BAD (8 Nos)",
+      "reason": "furniture_or_non_mep_context (BAD)",
+      "handles": [
+        "335E8",
+        "335F0",
+        "335F1",
+        "335F2",
+        "335F3",
+        "335F4",
+        "335F5",
+        "335F6"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S01",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: DOOR 1 (16 Nos)",
+      "reason": "other_discipline_background (DOOR 1 not in electrical scope)",
+      "handles": [
+        "33D08",
+        "33D09",
+        "33D0A",
+        "33D0B",
+        "33D0C",
+        "33D15",
+        "33D1E",
+        "33D27",
+        "33D30",
+        "33D39",
+        "33D3A",
+        "33D3B",
+        "33D3C",
+        "33D6D",
+        "33E21",
+        "33E25"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S01",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: S (8 Nos)",
+      "reason": "other_discipline_background (S not in electrical scope)",
+      "handles": [
+        "38171",
+        "38A8A",
+        "38AA1",
+        "38AA5",
+        "38AA9",
+        "38AAD",
+        "38ACF",
+        "38AD1"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S01",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: T.V (8 Nos)",
+      "reason": "furniture_or_non_mep_context (T.V)",
+      "handles": [
+        "33E3E",
+        "33E3F",
+        "33E40",
+        "33E41",
+        "33E42",
+        "33E43",
+        "33E45",
+        "33E46"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S01",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: W.C (8 Nos)",
+      "reason": "other_discipline_background (W.C not in electrical scope)",
+      "handles": [
+        "38184",
+        "38A8B",
+        "38AA2",
+        "38AA6",
+        "38AAA",
+        "38AAE",
+        "38AC7",
+        "38AD2"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S01",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: WASH BASIN (8 Nos)",
+      "reason": "other_discipline_background (WASH BASIN not in electrical scope)",
+      "handles": [
+        "38196",
+        "38A8C",
+        "38AA3",
+        "38AA7",
+        "38AAB",
+        "38AAF",
+        "38AB8",
+        "38AB9"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S01",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: door tag 50 (31 Nos)",
+      "reason": "Annotation tag block (door/window/ventilator tag stamp repeated on background plan; openings counted on architectural sheet)",
+      "handles": [
+        "3304C",
+        "3304F",
+        "33052",
+        "33055",
+        "3308E",
+        "33091",
+        "3309E",
+        "330A1",
+        "330AF",
+        "330B2",
+        "33110",
+        "33123",
+        "3312A",
+        "33130",
+        "3313A",
+        "33DBD",
+        "33DC0",
+        "33DF3",
+        "33DF6",
+        "33DF9",
+        "33DFC",
+        "33DFF",
+        "33E02",
+        "33E05",
+        "33E0B",
+        "33E0E",
+        "33E11",
+        "33E14",
+        "33E1E",
+        "33E22",
+        "33E26"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S01",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: logo (1 Nos)",
+      "reason": "title_block (logo)",
+      "handles": [
+        "330FB"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C133283c4 (1 Nos)",
+      "reason": "inside_legend (SANITARY LEGEND:-)",
+      "handles": [
+        "4F5B4"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C6670421E (1 Nos)",
+      "reason": "title_block (A$C6670421E)",
+      "handles": [
+        "49FA1"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: AAA (25 Nos)",
+      "reason": "grid_marker (AAA)",
+      "handles": [
+        "49F51",
+        "49F52",
+        "49F53",
+        "49F54",
+        "49F55",
+        "49F56",
+        "49F57",
+        "49F58",
+        "49F59",
+        "49F5A",
+        "49F5B",
+        "49F5C",
+        "49F5D",
+        "49F5E",
+        "49F5F",
+        "49F60",
+        "49F61",
+        "49F62",
+        "49F63",
+        "49F64",
+        "49F65",
+        "49F66",
+        "49F67",
+        "49F68",
+        "49F69"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: B.D.P (1 Nos)",
+      "reason": "inside_legend (SANITARY LEGEND:-)",
+      "handles": [
+        "4F5B8"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: BAD (8 Nos)",
+      "reason": "furniture_or_non_mep_context (BAD)",
+      "handles": [
+        "49FEB",
+        "49FEC",
+        "49FED",
+        "49FEE",
+        "49FEF",
+        "49FF0",
+        "49FF1",
+        "49FF2"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: DOOR 1 (16 Nos)",
+      "reason": "other_discipline_background (DOOR 1 not in plumbing scope)",
+      "handles": [
+        "49FF3",
+        "49FF4",
+        "49FF5",
+        "49FF6",
+        "49FF7",
+        "49FF8",
+        "49FF9",
+        "49FFA",
+        "49FFB",
+        "49FFC",
+        "49FFD",
+        "49FFE",
+        "49FFF",
+        "4A000",
+        "4DB93",
+        "4DB9A"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: DWS (1 Nos)",
+      "reason": "inside_legend (SANITARY LEGEND:-)",
+      "handles": [
+        "4F5B9"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: FWR (1 Nos)",
+      "reason": "inside_legend (SANITARY LEGEND:-)",
+      "handles": [
+        "4F5BC"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: FWS (1 Nos)",
+      "reason": "inside_legend (SANITARY LEGEND:-)",
+      "handles": [
+        "4F5BA"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: HWR (1 Nos)",
+      "reason": "inside_legend (SANITARY LEGEND:-)",
+      "handles": [
+        "4F5BD"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: HWS (1 Nos)",
+      "reason": "inside_legend (SANITARY LEGEND:-)",
+      "handles": [
+        "4F5BB"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: R.W.P (1 Nos)",
+      "reason": "inside_legend (SANITARY LEGEND:-)",
+      "handles": [
+        "4F5B7"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: T.V (8 Nos)",
+      "reason": "furniture_or_non_mep_context (T.V)",
+      "handles": [
+        "4A037",
+        "4A038",
+        "4A039",
+        "4A03A",
+        "4A03B",
+        "4A03C",
+        "4A03D",
+        "4A03E"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: V.P (1 Nos)",
+      "reason": "inside_legend (SANITARY LEGEND:-)",
+      "handles": [
+        "4F5B6"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: WP (1 Nos)",
+      "reason": "inside_legend (SANITARY LEGEND:-)",
+      "handles": [
+        "4F5B5"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: door tag 50 (31 Nos)",
+      "reason": "Annotation tag block (door/window/ventilator tag stamp repeated on background plan; openings counted on architectural sheet)",
+      "handles": [
+        "49ED6",
+        "49ED9",
+        "49EDC",
+        "49EDF",
+        "49F18",
+        "49F1B",
+        "49F28",
+        "49F2B",
+        "49F39",
+        "49F3C",
+        "49FB1",
+        "49FC2",
+        "49FC9",
+        "49FCF",
+        "49FD8",
+        "4A002",
+        "4A005",
+        "4A008",
+        "4A00B",
+        "4A00E",
+        "4A011",
+        "4A014",
+        "4A017",
+        "4A01A",
+        "4A020",
+        "4A023",
+        "4A026",
+        "4A029",
+        "4A02C",
+        "4DB90",
+        "4DB94"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S34",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: logo (1 Nos)",
+      "reason": "title_block (logo)",
+      "handles": [
+        "49F9C"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S33",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C6670421E (1 Nos)",
+      "reason": "title_block (A$C6670421E)",
+      "handles": [
+        "5AB47"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S33",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: AAA (25 Nos)",
+      "reason": "grid_marker (AAA)",
+      "handles": [
+        "5AAF6",
+        "5AAF7",
+        "5AAF8",
+        "5AAF9",
+        "5AAFA",
+        "5AAFB",
+        "5AAFC",
+        "5AAFD",
+        "5AAFE",
+        "5AAFF",
+        "5AB00",
+        "5AB01",
+        "5AB02",
+        "5AB03",
+        "5AB05",
+        "5AB06",
+        "5AB07",
+        "5AB08",
+        "5AB09",
+        "5AB0A",
+        "5AB0B",
+        "5AB0C",
+        "5AB0D",
+        "5AB0E",
+        "5AB0F"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S33",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: door tag 50 (17 Nos)",
+      "reason": "Annotation tag block (paired D-series door tag marker; W/V tags counted separately or unblocked)",
+      "handles": [
+        "5ABB4",
+        "5ABB7",
+        "5ABC3",
+        "5ABD5",
+        "5C4A6",
+        "5C4C6",
+        "5C507",
+        "5C53B",
+        "5C563",
+        "5C75B",
+        "5C75E",
+        "5C76A",
+        "5C776",
+        "5C782",
+        "5C78E",
+        "5C79A",
+        "5C7A6"
+      ]
+    },
+    {
+      "floor": "First Floor",
+      "sheet_id": "S33",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: logo (1 Nos)",
+      "reason": "title_block (logo)",
+      "handles": [
+        "5AB42"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S20",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C6670421E (1 Nos)",
+      "reason": "title_block (A$C6670421E)",
+      "handles": [
+        "44276"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S20",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: AAA (25 Nos)",
+      "reason": "grid_marker (AAA)",
+      "handles": [
+        "44226",
+        "44227",
+        "44228",
+        "44229",
+        "4422A",
+        "4422B",
+        "4422C",
+        "4422D",
+        "4422E",
+        "4422F",
+        "44230",
+        "44231",
+        "44232",
+        "44233",
+        "44234",
+        "44235",
+        "44236",
+        "44237",
+        "44238",
+        "44239",
+        "4423A",
+        "4423B",
+        "4423C",
+        "4423D",
+        "4423E"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S20",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: BAD (9 Nos)",
+      "reason": "furniture_or_non_mep_context (BAD)",
+      "handles": [
+        "442C8",
+        "442C9",
+        "442CA",
+        "442CB",
+        "442CC",
+        "442CD",
+        "442CE",
+        "442CF",
+        "44367"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S20",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: DOOR 1 (18 Nos)",
+      "reason": "other_discipline_background (DOOR 1 not in electrical scope)",
+      "handles": [
+        "442D0",
+        "442D1",
+        "442D2",
+        "442D3",
+        "442D4",
+        "442D5",
+        "442D6",
+        "442D7",
+        "442D8",
+        "442D9",
+        "442DA",
+        "442DB",
+        "442DC",
+        "44305",
+        "44309",
+        "44362",
+        "4436C",
+        "44370"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S20",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: S (9 Nos)",
+      "reason": "other_discipline_background (S not in electrical scope)",
+      "handles": [
+        "4431E",
+        "44322",
+        "44326",
+        "4432A",
+        "4432E",
+        "44333",
+        "44374",
+        "4437C",
+        "4437D"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S20",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: T.V (9 Nos)",
+      "reason": "furniture_or_non_mep_context (T.V)",
+      "handles": [
+        "4430D",
+        "4430E",
+        "4430F",
+        "44310",
+        "44311",
+        "44312",
+        "44313",
+        "44314",
+        "44366"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S20",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: W.C (9 Nos)",
+      "reason": "other_discipline_background (W.C not in electrical scope)",
+      "handles": [
+        "4431F",
+        "44323",
+        "44327",
+        "4432B",
+        "4432F",
+        "44332",
+        "44375",
+        "44378",
+        "4437A"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S20",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: WASH BASIN (9 Nos)",
+      "reason": "other_discipline_background (WASH BASIN not in electrical scope)",
+      "handles": [
+        "44320",
+        "44324",
+        "44328",
+        "4432C",
+        "44330",
+        "44376",
+        "44377",
+        "44379",
+        "4437B"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S20",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: door tag 50 (36 Nos)",
+      "reason": "Annotation tag block (door/window/ventilator tag stamp repeated on background plan; openings counted on architectural sheet)",
+      "handles": [
+        "441AF",
+        "441B2",
+        "441B5",
+        "441B8",
+        "441F1",
+        "441F4",
+        "44201",
+        "44204",
+        "44212",
+        "44215",
+        "44286",
+        "44295",
+        "4429C",
+        "442A2",
+        "442AB",
+        "442DE",
+        "442E1",
+        "442E4",
+        "442E7",
+        "442EA",
+        "442ED",
+        "442F0",
+        "442F3",
+        "442F6",
+        "442F9",
+        "442FC",
+        "442FF",
+        "44302",
+        "44306",
+        "4430A",
+        "4434C",
+        "44356",
+        "44363",
+        "4436D",
+        "44371",
+        "44384"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S20",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: logo (1 Nos)",
+      "reason": "title_block (logo)",
+      "handles": [
+        "44271"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S31",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C6670421E (1 Nos)",
+      "reason": "title_block (A$C6670421E)",
+      "handles": [
+        "47AF8"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S31",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: AAA (25 Nos)",
+      "reason": "grid_marker (AAA)",
+      "handles": [
+        "47AA9",
+        "47AAA",
+        "47AAB",
+        "47AAC",
+        "47AAD",
+        "47AAE",
+        "47AAF",
+        "47AB0",
+        "47AB1",
+        "47AB2",
+        "47AB3",
+        "47AB4",
+        "47AB5",
+        "47AB6",
+        "47AB7",
+        "47AB8",
+        "47AB9",
+        "47ABA",
+        "47ABB",
+        "47ABC",
+        "47ABD",
+        "47ABE",
+        "47ABF",
+        "47AC0",
+        "47AC1"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S31",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: BAD (9 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['FAN', 'light'])",
+      "handles": [
+        "47B46",
+        "47B47",
+        "47B48",
+        "47B49",
+        "47B4A",
+        "47B4B",
+        "47B4C",
+        "47B4D",
+        "47BE3"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S31",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: DOOR 1 (18 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['FAN', 'light'])",
+      "handles": [
+        "47B4E",
+        "47B4F",
+        "47B50",
+        "47B51",
+        "47B52",
+        "47B53",
+        "47B54",
+        "47B55",
+        "47B56",
+        "47B57",
+        "47B58",
+        "47B59",
+        "47B5A",
+        "47B83",
+        "47B87",
+        "47BDE",
+        "47BE8",
+        "47BEC"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S31",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: LINGHT (76 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['FAN', 'light'])",
+      "handles": [
+        "47C0C",
+        "47C0D",
+        "47C0E",
+        "47C0F",
+        "47C10",
+        "47C11",
+        "47C12",
+        "47C13",
+        "47C14",
+        "47C15",
+        "47C16",
+        "47C17",
+        "47C18",
+        "47C19",
+        "47C1A",
+        "47C1B",
+        "47C1C",
+        "47C1D",
+        "47C1E",
+        "47C1F",
+        "47C20",
+        "47C21",
+        "47C22",
+        "47C23",
+        "47C24",
+        "47C25",
+        "47C26",
+        "47C27",
+        "47C28",
+        "47C29",
+        "47C2A",
+        "47C2B",
+        "47C2C",
+        "47C2D",
+        "47C2E",
+        "47C2F",
+        "47C30",
+        "47C31",
+        "47C32",
+        "47C33",
+        "47C34",
+        "47C35",
+        "47C36",
+        "47C39",
+        "47C3A",
+        "47C3B",
+        "47C3C",
+        "47C3D",
+        "47C3E",
+        "47C3F",
+        "47C40",
+        "47C51",
+        "47CFF",
+        "47D00",
+        "47D3B",
+        "47D41",
+        "47D42",
+        "47D43",
+        "47D5B",
+        "47D61",
+        "47D62",
+        "47D6F",
+        "47D76",
+        "47D77",
+        "47D78",
+        "47D79",
+        "47D7A",
+        "47D9E",
+        "47DA0",
+        "47DA1",
+        "47DAF",
+        "47DB0",
+        "47DB1",
+        "47DB2",
+        "47E93",
+        "47EED"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S31",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: S (9 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['FAN', 'light'])",
+      "handles": [
+        "47B9C",
+        "47BA0",
+        "47BA4",
+        "47BA8",
+        "47BAC",
+        "47BB1",
+        "47BF0",
+        "47BF8",
+        "47BF9"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S31",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: T.V (9 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['FAN', 'light'])",
+      "handles": [
+        "47B8B",
+        "47B8C",
+        "47B8D",
+        "47B8E",
+        "47B8F",
+        "47B90",
+        "47B91",
+        "47B92",
+        "47BE2"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S31",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: W.C (9 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['FAN', 'light'])",
+      "handles": [
+        "47B9D",
+        "47BA1",
+        "47BA5",
+        "47BA9",
+        "47BAD",
+        "47BB0",
+        "47BF1",
+        "47BF4",
+        "47BF6"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S31",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: WASH BASIN (9 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['FAN', 'light'])",
+      "handles": [
+        "47B9E",
+        "47BA2",
+        "47BA6",
+        "47BAA",
+        "47BAE",
+        "47BF2",
+        "47BF3",
+        "47BF5",
+        "47BF7"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S31",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: door tag 50 (36 Nos)",
+      "reason": "Annotation tag block (door/window/ventilator tag stamp repeated on background plan; openings counted on architectural sheet)",
+      "handles": [
+        "47A32",
+        "47A35",
+        "47A38",
+        "47A3B",
+        "47A74",
+        "47A77",
+        "47A84",
+        "47A87",
+        "47A95",
+        "47A98",
+        "47B04",
+        "47B13",
+        "47B1A",
+        "47B20",
+        "47B29",
+        "47B5C",
+        "47B5F",
+        "47B62",
+        "47B65",
+        "47B68",
+        "47B6B",
+        "47B6E",
+        "47B71",
+        "47B74",
+        "47B77",
+        "47B7A",
+        "47B7D",
+        "47B80",
+        "47B84",
+        "47B88",
+        "47BC8",
+        "47BD2",
+        "47BDF",
+        "47BE9",
+        "47BED",
+        "47C00"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S31",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: logo (1 Nos)",
+      "reason": "title_block (logo)",
+      "handles": [
+        "47AF3"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S45",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C6670421E (1 Nos)",
+      "reason": "title_block (A$C6670421E)",
+      "handles": [
+        "4A208"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S45",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: AAA (25 Nos)",
+      "reason": "grid_marker (AAA)",
+      "handles": [
+        "4A1B8",
+        "4A1B9",
+        "4A1BA",
+        "4A1BB",
+        "4A1BC",
+        "4A1BD",
+        "4A1BE",
+        "4A1BF",
+        "4A1C0",
+        "4A1C1",
+        "4A1C2",
+        "4A1C3",
+        "4A1C4",
+        "4A1C5",
+        "4A1C6",
+        "4A1C7",
+        "4A1C8",
+        "4A1C9",
+        "4A1CA",
+        "4A1CB",
+        "4A1CC",
+        "4A1CD",
+        "4A1CE",
+        "4A1CF",
+        "4A1D0"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S45",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: BAD (9 Nos)",
+      "reason": "furniture_or_non_mep_context (BAD)",
+      "handles": [
+        "4A254",
+        "4A255",
+        "4A256",
+        "4A257",
+        "4A258",
+        "4A259",
+        "4A25A",
+        "4A25B",
+        "4A2F3"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S45",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: DOOR 1 (18 Nos)",
+      "reason": "other_discipline_background (DOOR 1 not in plumbing scope)",
+      "handles": [
+        "4A25C",
+        "4A25D",
+        "4A25E",
+        "4A25F",
+        "4A260",
+        "4A261",
+        "4A262",
+        "4A263",
+        "4A264",
+        "4A265",
+        "4A266",
+        "4A267",
+        "4A268",
+        "4A2EE",
+        "4A2F8",
+        "4A2FC",
+        "4ED21",
+        "4ED28"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S45",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: T.V (9 Nos)",
+      "reason": "furniture_or_non_mep_context (T.V)",
+      "handles": [
+        "4A299",
+        "4A29A",
+        "4A29B",
+        "4A29C",
+        "4A29D",
+        "4A29E",
+        "4A29F",
+        "4A2A0",
+        "4A2F2"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S45",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: door tag 50 (36 Nos)",
+      "reason": "Annotation tag block (door/window/ventilator tag stamp repeated on background plan; openings counted on architectural sheet)",
+      "handles": [
+        "4A141",
+        "4A144",
+        "4A147",
+        "4A14A",
+        "4A183",
+        "4A186",
+        "4A193",
+        "4A196",
+        "4A1A4",
+        "4A1A7",
+        "4A212",
+        "4A221",
+        "4A228",
+        "4A22E",
+        "4A237",
+        "4A26A",
+        "4A26D",
+        "4A270",
+        "4A273",
+        "4A276",
+        "4A279",
+        "4A27C",
+        "4A27F",
+        "4A282",
+        "4A285",
+        "4A288",
+        "4A28B",
+        "4A28E",
+        "4A2D8",
+        "4A2E2",
+        "4A2EF",
+        "4A2F9",
+        "4A2FD",
+        "4A310",
+        "4ED1E",
+        "4ED22"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S45",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: logo (1 Nos)",
+      "reason": "title_block (logo)",
+      "handles": [
+        "4A203"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S44",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C6670421E (1 Nos)",
+      "reason": "title_block (A$C6670421E)",
+      "handles": [
+        "5C97C"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S44",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: AAA (25 Nos)",
+      "reason": "grid_marker (AAA)",
+      "handles": [
+        "5C92B",
+        "5C92C",
+        "5C92D",
+        "5C92E",
+        "5C92F",
+        "5C930",
+        "5C931",
+        "5C932",
+        "5C933",
+        "5C934",
+        "5C936",
+        "5C937",
+        "5C938",
+        "5C939",
+        "5C93A",
+        "5C93B",
+        "5C93C",
+        "5C93D",
+        "5C93E",
+        "5C93F",
+        "5C940",
+        "5C941",
+        "5C942",
+        "5C943",
+        "5C944"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S44",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: door tag 50 (19 Nos)",
+      "reason": "Annotation tag block (paired D-series door tag marker; W/V tags counted separately or unblocked)",
+      "handles": [
+        "5C9EA",
+        "5C9F9",
+        "5C9FF",
+        "5CA02",
+        "5CA06",
+        "5CA4C",
+        "5CD4C",
+        "5CD50",
+        "5CD54",
+        "5CD58",
+        "5CD5C",
+        "5CF4F",
+        "5CF52",
+        "5CF55",
+        "5CF58",
+        "5CF5B",
+        "5CF5E",
+        "5DE34",
+        "5DE37"
+      ]
+    },
+    {
+      "floor": "Second Floor",
+      "sheet_id": "S44",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: logo (1 Nos)",
+      "reason": "title_block (logo)",
+      "handles": [
+        "5C977"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S21",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C6670421E (1 Nos)",
+      "reason": "title_block (A$C6670421E)",
+      "handles": [
+        "480A9"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S21",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: AAA (25 Nos)",
+      "reason": "grid_marker (AAA)",
+      "handles": [
+        "4805A",
+        "4805B",
+        "4805C",
+        "4805D",
+        "4805E",
+        "4805F",
+        "48060",
+        "48061",
+        "48062",
+        "48063",
+        "48064",
+        "48065",
+        "48066",
+        "48067",
+        "48068",
+        "48069",
+        "4806A",
+        "4806B",
+        "4806C",
+        "4806D",
+        "4806E",
+        "4806F",
+        "48070",
+        "48071",
+        "48072"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S21",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: BAD (9 Nos)",
+      "reason": "furniture_or_non_mep_context (BAD)",
+      "handles": [
+        "480F7",
+        "480F8",
+        "480F9",
+        "480FA",
+        "480FB",
+        "480FC",
+        "480FD",
+        "480FE",
+        "48194"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S21",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: DOOR 1 (18 Nos)",
+      "reason": "other_discipline_background (DOOR 1 not in electrical scope)",
+      "handles": [
+        "480FF",
+        "48100",
+        "48101",
+        "48102",
+        "48103",
+        "48104",
+        "48105",
+        "48106",
+        "48107",
+        "48108",
+        "48109",
+        "4810A",
+        "4810B",
+        "48134",
+        "48138",
+        "4818F",
+        "48199",
+        "4819D"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S21",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: S (9 Nos)",
+      "reason": "other_discipline_background (S not in electrical scope)",
+      "handles": [
+        "4814D",
+        "48151",
+        "48155",
+        "48159",
+        "4815D",
+        "48162",
+        "481A1",
+        "481A9",
+        "481AA"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S21",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: T.V (9 Nos)",
+      "reason": "furniture_or_non_mep_context (T.V)",
+      "handles": [
+        "4813C",
+        "4813D",
+        "4813E",
+        "4813F",
+        "48140",
+        "48141",
+        "48142",
+        "48143",
+        "48193"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S21",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: W.C (9 Nos)",
+      "reason": "other_discipline_background (W.C not in electrical scope)",
+      "handles": [
+        "4814E",
+        "48152",
+        "48156",
+        "4815A",
+        "4815E",
+        "48161",
+        "481A2",
+        "481A5",
+        "481A7"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S21",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: WASH BASIN (9 Nos)",
+      "reason": "other_discipline_background (WASH BASIN not in electrical scope)",
+      "handles": [
+        "4814F",
+        "48153",
+        "48157",
+        "4815B",
+        "4815F",
+        "481A3",
+        "481A4",
+        "481A6",
+        "481A8"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S21",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: door tag 50 (36 Nos)",
+      "reason": "Annotation tag block (door/window/ventilator tag stamp repeated on background plan; openings counted on architectural sheet)",
+      "handles": [
+        "47FE3",
+        "47FE6",
+        "47FE9",
+        "47FEC",
+        "48025",
+        "48028",
+        "48035",
+        "48038",
+        "48046",
+        "48049",
+        "480B5",
+        "480C4",
+        "480CB",
+        "480D1",
+        "480DA",
+        "4810D",
+        "48110",
+        "48113",
+        "48116",
+        "48119",
+        "4811C",
+        "4811F",
+        "48122",
+        "48125",
+        "48128",
+        "4812B",
+        "4812E",
+        "48131",
+        "48135",
+        "48139",
+        "48179",
+        "48183",
+        "48190",
+        "4819A",
+        "4819E",
+        "481B1"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S21",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: logo (1 Nos)",
+      "reason": "title_block (logo)",
+      "handles": [
+        "480A4"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S32",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C6670421E (1 Nos)",
+      "reason": "title_block (A$C6670421E)",
+      "handles": [
+        "4852A"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S32",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: AAA (25 Nos)",
+      "reason": "grid_marker (AAA)",
+      "handles": [
+        "484DB",
+        "484DC",
+        "484DD",
+        "484DE",
+        "484DF",
+        "484E0",
+        "484E1",
+        "484E2",
+        "484E3",
+        "484E4",
+        "484E5",
+        "484E6",
+        "484E7",
+        "484E8",
+        "484E9",
+        "484EA",
+        "484EB",
+        "484EC",
+        "484ED",
+        "484EE",
+        "484EF",
+        "484F0",
+        "484F1",
+        "484F2",
+        "484F3"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S32",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: BAD (9 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['FAN', 'light'])",
+      "handles": [
+        "48576",
+        "48577",
+        "48578",
+        "48579",
+        "4857A",
+        "4857B",
+        "4857C",
+        "4857D",
+        "48613"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S32",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: DOOR 1 (18 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['FAN', 'light'])",
+      "handles": [
+        "4857E",
+        "4857F",
+        "48580",
+        "48581",
+        "48582",
+        "48583",
+        "48584",
+        "48585",
+        "48586",
+        "48587",
+        "48588",
+        "48589",
+        "4858A",
+        "485B3",
+        "485B7",
+        "4860E",
+        "48618",
+        "4861C"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S32",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: LINGHT (76 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['FAN', 'light'])",
+      "handles": [
+        "48639",
+        "4863A",
+        "4863B",
+        "4863C",
+        "4863D",
+        "4863E",
+        "4863F",
+        "48640",
+        "48641",
+        "48642",
+        "48643",
+        "48644",
+        "48645",
+        "48646",
+        "48647",
+        "48648",
+        "48649",
+        "4864A",
+        "4864B",
+        "4864C",
+        "4864D",
+        "4864E",
+        "4864F",
+        "48650",
+        "48651",
+        "48652",
+        "48653",
+        "48654",
+        "48655",
+        "48656",
+        "48657",
+        "48658",
+        "48659",
+        "4865A",
+        "4865B",
+        "4865C",
+        "4865D",
+        "4865E",
+        "4865F",
+        "48660",
+        "48661",
+        "48662",
+        "48663",
+        "48664",
+        "48665",
+        "48666",
+        "48667",
+        "48668",
+        "48669",
+        "4866A",
+        "4866B",
+        "4866C",
+        "4866D",
+        "4866E",
+        "4866F",
+        "48670",
+        "48671",
+        "48672",
+        "48673",
+        "48674",
+        "48675",
+        "48676",
+        "48677",
+        "48678",
+        "48679",
+        "4867A",
+        "4867B",
+        "4867C",
+        "4867D",
+        "4867E",
+        "4867F",
+        "48680",
+        "48681",
+        "48682",
+        "486EC",
+        "48742"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S32",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: S (9 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['FAN', 'light'])",
+      "handles": [
+        "485CC",
+        "485D0",
+        "485D4",
+        "485D8",
+        "485DC",
+        "485E1",
+        "48620",
+        "48628",
+        "48629"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S32",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: T.V (9 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['FAN', 'light'])",
+      "handles": [
+        "485BB",
+        "485BC",
+        "485BD",
+        "485BE",
+        "485BF",
+        "485C0",
+        "485C1",
+        "485C2",
+        "48612"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S32",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: W.C (9 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['FAN', 'light'])",
+      "handles": [
+        "485CD",
+        "485D1",
+        "485D5",
+        "485D9",
+        "485DD",
+        "485E0",
+        "48621",
+        "48624",
+        "48626"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S32",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: WASH BASIN (9 Nos)",
+      "reason": "filtered_by_sheet_rule (only ['FAN', 'light'])",
+      "handles": [
+        "485CE",
+        "485D2",
+        "485D6",
+        "485DA",
+        "485DE",
+        "48622",
+        "48623",
+        "48625",
+        "48627"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S32",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: door tag 50 (36 Nos)",
+      "reason": "Annotation tag block (door/window/ventilator tag stamp repeated on background plan; openings counted on architectural sheet)",
+      "handles": [
+        "48464",
+        "48467",
+        "4846A",
+        "4846D",
+        "484A6",
+        "484A9",
+        "484B6",
+        "484B9",
+        "484C7",
+        "484CA",
+        "48534",
+        "48543",
+        "4854A",
+        "48550",
+        "48559",
+        "4858C",
+        "4858F",
+        "48592",
+        "48595",
+        "48598",
+        "4859B",
+        "4859E",
+        "485A1",
+        "485A4",
+        "485A7",
+        "485AA",
+        "485AD",
+        "485B0",
+        "485B4",
+        "485B8",
+        "485F8",
+        "48602",
+        "4860F",
+        "48619",
+        "4861D",
+        "48630"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S32",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: logo (1 Nos)",
+      "reason": "title_block (logo)",
+      "handles": [
+        "48525"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S54",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C6670421E (1 Nos)",
+      "reason": "title_block (A$C6670421E)",
+      "handles": [
+        "4A4BC"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S54",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: AAA (25 Nos)",
+      "reason": "grid_marker (AAA)",
+      "handles": [
+        "4A46C",
+        "4A46D",
+        "4A46E",
+        "4A46F",
+        "4A470",
+        "4A471",
+        "4A472",
+        "4A473",
+        "4A474",
+        "4A475",
+        "4A476",
+        "4A477",
+        "4A478",
+        "4A479",
+        "4A47A",
+        "4A47B",
+        "4A47C",
+        "4A47D",
+        "4A47E",
+        "4A47F",
+        "4A480",
+        "4A481",
+        "4A482",
+        "4A483",
+        "4A484"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S54",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: BAD (9 Nos)",
+      "reason": "furniture_or_non_mep_context (BAD)",
+      "handles": [
+        "4A508",
+        "4A509",
+        "4A50A",
+        "4A50B",
+        "4A50C",
+        "4A50D",
+        "4A50E",
+        "4A50F",
+        "4A5A7"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S54",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: DOOR 1 (18 Nos)",
+      "reason": "other_discipline_background (DOOR 1 not in plumbing scope)",
+      "handles": [
+        "4A510",
+        "4A511",
+        "4A512",
+        "4A513",
+        "4A514",
+        "4A515",
+        "4A516",
+        "4A517",
+        "4A518",
+        "4A519",
+        "4A51A",
+        "4A51B",
+        "4A51C",
+        "4A5A2",
+        "4ED57",
+        "4ED5E",
+        "4F316",
+        "4F31A"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S54",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: T.V (9 Nos)",
+      "reason": "furniture_or_non_mep_context (T.V)",
+      "handles": [
+        "4A54D",
+        "4A54E",
+        "4A54F",
+        "4A550",
+        "4A551",
+        "4A552",
+        "4A553",
+        "4A554",
+        "4A5A6"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S54",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: door tag 50 (36 Nos)",
+      "reason": "Annotation tag block (door/window/ventilator tag stamp repeated on background plan; openings counted on architectural sheet)",
+      "handles": [
+        "4A3F5",
+        "4A3F8",
+        "4A3FB",
+        "4A3FE",
+        "4A437",
+        "4A43A",
+        "4A447",
+        "4A44A",
+        "4A458",
+        "4A45B",
+        "4A4C6",
+        "4A4D5",
+        "4A4DC",
+        "4A4E2",
+        "4A51E",
+        "4A521",
+        "4A524",
+        "4A527",
+        "4A52A",
+        "4A52D",
+        "4A530",
+        "4A533",
+        "4A536",
+        "4A539",
+        "4A53C",
+        "4A53F",
+        "4A542",
+        "4A5A3",
+        "4A5C4",
+        "4ED54",
+        "4ED58",
+        "4F2F1",
+        "4F306",
+        "4F30C",
+        "4F317",
+        "4F31B"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S54",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: logo (1 Nos)",
+      "reason": "title_block (logo)",
+      "handles": [
+        "4A4B7"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S53",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: A$C6670421E (1 Nos)",
+      "reason": "title_block (A$C6670421E)",
+      "handles": [
+        "5E88B"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S53",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: AAA (25 Nos)",
+      "reason": "grid_marker (AAA)",
+      "handles": [
+        "5E83B",
+        "5E83C",
+        "5E83D",
+        "5E83E",
+        "5E83F",
+        "5E840",
+        "5E841",
+        "5E842",
+        "5E843",
+        "5E844",
+        "5E845",
+        "5E846",
+        "5E847",
+        "5E848",
+        "5E849",
+        "5E84A",
+        "5E84B",
+        "5E84C",
+        "5E84D",
+        "5E84E",
+        "5E84F",
+        "5E850",
+        "5E851",
+        "5E852",
+        "5E853"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S53",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: door tag 50 (19 Nos)",
+      "reason": "Annotation tag block (paired D-series door tag marker; W/V tags counted separately or unblocked)",
+      "handles": [
+        "5E8DC",
+        "5E8DF",
+        "5E8E2",
+        "5E8E5",
+        "5E8E9",
+        "5E905",
+        "5E93C",
+        "5E940",
+        "5E944",
+        "5E948",
+        "5E94C",
+        "5E985",
+        "5E988",
+        "5E98B",
+        "5E98E",
+        "5E991",
+        "5E994",
+        "5E9DC",
+        "5E9DF"
+      ]
+    },
+    {
+      "floor": "Third Floor",
+      "sheet_id": "S53",
+      "slot": "uncounted_block",
+      "item": "Uncounted block: logo (1 Nos)",
+      "reason": "title_block (logo)",
+      "handles": [
+        "5E886"
       ]
     }
   ],
@@ -5160,9 +7830,9 @@
       "slot": "plumbing",
       "floor": "Ground Floor",
       "total_entities": 476,
-      "counted_count": 46,
+      "counted_count": 48,
       "annotation_count": 51,
-      "excluded_count": 379,
+      "excluded_count": 377,
       "unaccounted_count": 0,
       "exclusion_breakdown": {
         "grid_marker (AAA)": 25,
@@ -5173,7 +7843,6 @@
         "other_discipline_background (*U799 not in plumbing scope)": 1,
         "furniture_or_non_mep_context (BED2)": 2,
         "furniture_or_non_mep_context (vftgyuio)": 2,
-        "furniture_or_non_mep_context (27)": 2,
         "furniture_or_non_mep_context (zsdfb)": 2,
         "furniture_or_non_mep_context (Kitchen_as_13)": 1,
         "unmeasured_linework_or_hatch (LWPOLYLINE on PDF4_0)": 77,
@@ -5278,8 +7947,8 @@
       "slot": "doors",
       "floor": "First Floor",
       "total_entities": 625,
-      "counted_count": 58,
-      "annotation_count": 195,
+      "counted_count": 73,
+      "annotation_count": 180,
       "excluded_count": 372,
       "unaccounted_count": 0,
       "exclusion_breakdown": {
@@ -5382,8 +8051,8 @@
       "slot": "doors",
       "floor": "Second Floor",
       "total_entities": 646,
-      "counted_count": 66,
-      "annotation_count": 192,
+      "counted_count": 83,
+      "annotation_count": 175,
       "excluded_count": 388,
       "unaccounted_count": 0,
       "exclusion_breakdown": {
@@ -5487,8 +8156,8 @@
       "slot": "doors",
       "floor": "Third Floor",
       "total_entities": 646,
-      "counted_count": 64,
-      "annotation_count": 192,
+      "counted_count": 81,
+      "annotation_count": 175,
       "excluded_count": 390,
       "unaccounted_count": 0,
       "exclusion_breakdown": {

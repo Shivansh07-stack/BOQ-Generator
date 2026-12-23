@@ -24,7 +24,7 @@ A sheet-first CAD-to-BOQ pipeline in Python that converts AutoCAD `.dwg` / `.dxf
   - Deduplicates overlapping inserts, excludes exploded `PDF_Geometry`/`PDF6_-CG-P-*` pipe & wiring linework (`"not measured: exploded geometry"`), and reconciles **100% of entities** per visited sheet (`unaccounted = 0` across all `13` sheets).
 - **Local Hugging Face GPU Classification (`classify.py`)**:
   - Runs 4-bit NF4 quantized local models (`Qwen/Qwen3-4B` primary with automatic Windows virtual-commit / OOM fallback to `Qwen/Qwen2.5-1.5B-Instruct`) strictly on CUDA GPU with explicit `dtype=dtype` weight loading (prevents unquantized `float32` staging OOM on 4 GB GPUs), GTX 16xx `float16`/`float32` stability probe, `enable_thinking=False`, and `do_sample=False` (no silent CPU fallback; no Gemini, OpenAI, or Claude/Anthropic SDKs).
-  - Uses `PROMPT_VERSION = "v3"`, deduplicates unique items across floors (`38` unique keys across `106` rows), enforces Pydantic JSON validation with `1` retry and on-disk caching (`cache/classify_cache.json`), always prioritizes `overrides.yaml`, and flags uncertain/mismatched items to `Needs Review`.
+  - Uses `PROMPT_VERSION = "v3"`, deduplicates unique items across floors (`42` unique keys across `115` rows), enforces Pydantic JSON validation with `1` retry and on-disk caching (`cache/classify_cache.json`), always prioritizes `overrides.yaml`, and flags uncertain/mismatched items to `Needs Review`.
 - **Spec-Locked Rate Master Pricing & Excel Export (`pricing.py`, `excel.py`, `validate.py`)**:
   - Matches compatible unit + category + spec tokens (`16A` vs `5A`, module box sizes, door widths) before fuzzy name matching (`rapidfuzz`). Drawing/override brands take precedence over rate-master brands. Invented rates in `data/rate_master.xlsx` are explicitly labelled `SAMPLE RATE`.
   - Exports 5-sheet `output/boq.xlsx` (`BOQ`, `Needs Review`, `Traceability`, `Sheet Index`, `Run Info`) with live Excel `=IF(ISNUMBER(...))`, `=SUMIF(...)`, and `=SUM(...)` formulas, zero silently empty data cells, unpriced row highlighting, and post-export validation via `validate.py`.
@@ -104,7 +104,7 @@ streamlit run app.py
 All checks below were executed on `data/input/DD_GOSWAMI_31-01-2026_5494.dwg` after the final edits:
 
 ### 1. Automated Test Suite (`.\.venv\Scripts\python.exe -m pytest -v`)
-- **Result**: `16 passed in 9.76s` (`tests/test_pipeline.py`), covering `requirements.txt` CUDA index, Ceiling Light classification regression + retry/cache, unset `$INSUNITS` failure, config-driven `sheet_index.py`, end-to-end synthetic DXF (`MINSERT`, nested/mirrored, `*U` anonymous, legend exclusion, bulge length, area minus holes, overrides, brand priority, live Excel formulas), `measure_paired_wall_centerlines` (orthogonal/diagonal pairs, thickness bounds, `>= 3` stair/ramp exclusion), `measure_floor_areas` (border inset & `ANSI32`/`ANSI37` hatch exclusion, hole subtraction), `validate.py` pass + 4 failure mutations, and headless Streamlit `AppTest` across all 4 segmented views with zero PyArrow warnings.
+- **Result**: `18 passed in 10.78s` (`tests/test_pipeline.py`), covering `requirements.txt` CUDA index, Ceiling Light classification regression + retry/cache, unset `$INSUNITS` failure, config-driven `sheet_index.py`, end-to-end synthetic DXF (`MINSERT`, nested/mirrored, `*U` anonymous, legend exclusion, bulge length, area minus holes, overrides, brand priority, live Excel formulas), `measure_paired_wall_centerlines` (orthogonal/diagonal pairs, thickness bounds, `>= 3` stair/ramp exclusion), `measure_floor_areas` (border inset & `ANSI32`/`ANSI37` hatch exclusion, hole subtraction), `validate.py` pass + 5 failure mutations (including `mixed_unit_total_qty`), headless Streamlit `AppTest` across all 4 segmented views with zero PyArrow warnings, and end-to-end checks for tag-based `W`/`V` fallback, `block_aliases`, `partial` walls, `N/A (Mixed units)` total guard, `Assumed / Sample` labels, and `uncounted_block` reporting.
 
 ### 2. Local GPU LLM Smoke Test (`.\.venv\Scripts\python.exe classify.py --test`)
 - **Commit Guard & Model**: `Qwen/Qwen3-4B` skipped cleanly on Windows (`5834 MiB free commit < 7200 MiB required`) -> loaded `Qwen/Qwen2.5-1.5B-Instruct` (`compute_dtype=float16`, `device=cuda:0 (NVIDIA GeForce GTX 1650)`).
@@ -112,20 +112,20 @@ All checks below were executed on `data/input/DD_GOSWAMI_31-01-2026_5494.dwg` af
 - **Output**: Valid JSON `{"material_name": "Ceiling Light Fixture", "category": "Electrical", "spec": "LED Ceiling Light Point", "is_material": true, "confidence": 0.95}`.
 
 ### 3. Workbook Audit & Live Excel Formula Recalculation (`.\.venv\Scripts\python.exe validate.py` + Excel COM `CalculateFullRebuild()`)
-- **`validate.py` Result**: `PASS` (`9/9` checks passed, `0` empty data cells, `freeze_panes=A2`, `13/13` sheets with `unaccounted=0`).
+- **`validate.py` Result**: `PASS` (`10/10` checks passed, `0` empty data cells, no mixed-unit total quantity, `freeze_panes=A2`, `13/13` sheets with `unaccounted=0`).
 - **Workbook Row Counts (`output/boq.xlsx`)**:
-  - `BOQ`: **`106` line rows** (`103` `SAMPLE RATE (Market Est.)`, `3` unpriced `Speaker Switch` rows with `Availability Status = "Not found"`), `4` `SUBTOTAL` rows, `1` `TOTAL` row.
-  - `Needs Review`: **`47` rows** (missing Basement/Ground Electrical sheets, missing 1F Slab Downlights, exploded pipe/wiring exclusions, `4` Brickwork Wall Coverage Caveat rows, `4` per-floor + `1` global Floor Carpet Area rows, Rebar exclusion, `S33` `D2` mismatch, duplicate overlaps, stray outside-sheet inserts, unpriced items).
-  - `Traceability`: **`106` rows** (`45` `override`, `61` `cache` across `38` unique keys, each with CAD entity handles).
+  - `BOQ`: **`115` line rows** (`112` `SAMPLE RATE (Market Est.)`, `3` unpriced `Speaker Switch` rows with `Availability Status = "Not found"`), `4` `SUBTOTAL` rows, `1` `TOTAL` row (`N/A (Mixed units)`).
+  - `Needs Review`: **`168` rows** (`121` `uncounted_block` summary entries across the 13 approved sheets + `47` audit/exclusion/unpriced entries: missing Basement/Ground Electrical sheets, missing 1F Slab Downlights, exploded pipe/wiring exclusions, `4` Brickwork Wall Coverage Caveat rows, `4` per-floor + `1` global Floor Carpet Area rows, Rebar exclusion, `S33` `D2` mismatch, duplicate overlaps, stray outside-sheet inserts, unpriced items).
+  - `Traceability`: **`115` rows** (`54` `override`, `61` `cache` across `42` unique keys, each with CAD entity handles).
   - `Sheet Index`: **`80` sheets**.
-  - `Run Info`: **`45` metadata/audit rows** (`13` visited approved/cross-check sheets with `unaccounted_count = 0`).
+  - `Run Info`: **`46` rows below header** (`42` non-empty metadata/audit rows; `13` visited approved/cross-check sheets with `unaccounted_count = 0`).
 - **Live Excel Category Subtotals & Grand Total (`0` formula errors)**:
-  - `Doors & Windows`: `14` rows | Qty `66` | Subtotal **`INR 901,900.00`** (`0` unpriced)
-  - `Electrical`: `62` rows | Qty `1,037` | Subtotal **`INR 483,505.00`** (`3` unpriced)
+  - `Doors & Windows`: `23` rows | Qty `115` Nos | Subtotal **`INR 1,202,600.00`** (`0` unpriced)
+  - `Electrical`: `62` rows | Qty `1,037` Nos | Subtotal **`INR 483,505.00`** (`3` unpriced)
   - `Masonry & Walls`: `7` rows | Qty `179.97` m | Subtotal **`INR 371,430.00`** (`0` unpriced)
-  - `Plumbing & Sanitary`: `23` rows | Qty `180` | Subtotal **`INR 622,980.00`** (`0` unpriced)
-  - **Grand Total**: Qty `1,462.97` | **`INR 2,379,815.00`** (`3` unpriced)
-- **Marked-Up PNGs (`output/marked/*.png`)**: `13` files (`S01`: 143, `S09`: 6, `S20`: 152, `S21`: 152, `S23`: 46, `S31`: 106, `S32`: 106, `S33`: 58, `S34`: 48, `S44`: 66, `S45`: 54, `S53`: 64, `S54`: 54 marked handles).
+  - `Plumbing & Sanitary`: `23` rows | Qty `182` Nos | Subtotal **`INR 634,580.00`** (`0` unpriced)
+  - **Grand Total**: Qty `N/A (Mixed units)` (`Unit: Mixed`) | **`INR 2,692,115.00`** (`3` unpriced)
+- **Marked-Up PNGs (`output/marked/*.png`)**: `13` files (`S01`: 143, `S09`: 6, `S20`: 152, `S21`: 152, `S23`: 48, `S31`: 106, `S32`: 106, `S33`: 73, `S34`: 48, `S44`: 83, `S45`: 54, `S53`: 81, `S54`: 54 marked handles).
 
 ---
 
@@ -146,10 +146,10 @@ All checks below were executed on `data/input/DD_GOSWAMI_31-01-2026_5494.dwg` af
 | `config.yaml` / `overrides.yaml` | Approved source sheet matrix, layer/discipline rules, manual material overrides |
 | `data/rate_master.xlsx` | Reference unit prices (INR) explicitly labelled `SAMPLE RATE` |
 | `cache/classify_cache.json` | Disk cache of Pydantic-validated local LLM classifications |
-| `output/boq.xlsx` | Final 5-sheet Bill of Quantities workbook (`106` BOQ rows, `INR 2,379,815.00`) |
+| `output/boq.xlsx` | Final 5-sheet Bill of Quantities workbook (`115` BOQ rows, `INR 2,692,115.00`) |
 | `output/profile.md` / `output/sheet_index.xlsx` | DXF audit profile and 80-sheet index workbook |
 | `output/measurements.json` / `output/classified.json` | Intermediate measured quantities and classification outputs |
 | `output/sheets/*.png` | `80` clean per-sheet rendered PNGs |
 | `output/marked/*.png` | `13` marked-up approved sheet overlays with counted items circled and walls highlighted |
 | `output/runs/` | Isolated run folders (`<slug>_<hash>/`) created by Streamlit file uploads |
-| `tests/test_pipeline.py` | Offline synthetic DXF, `validate.py`, wall/area, and Streamlit `AppTest` suite (`16` tests) |
+| `tests/test_pipeline.py` | Offline synthetic DXF, `validate.py`, wall/area, and Streamlit `AppTest` suite (`18` tests) |

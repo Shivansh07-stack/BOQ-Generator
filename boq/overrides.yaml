@@ -5,12 +5,12 @@
 
 items:
   - match:
-      block: "S"
+      block: "regex:^(?:S(?:\\s*\\+\\s*27)?|27\\s*\\+\\s*S)$"
       layer: "0"
     override:
       material_name: "Shower Mixer Set & Overhead Rose"
       category: "Plumbing & Sanitary"
-      spec: "Concealed Single-Lever Bath/Shower Mixer Point (toilet symbol S)"
+      spec: "Concealed Single-Lever Bath/Shower Mixer Point (toilet symbol S / block 27)"
       is_material: true
 
   - match:
@@ -78,17 +78,49 @@ items:
       is_material: true
 
   - match:
+      block: "regex:^Window\\s*\\(W1\\)\\s*\\[tag-based, verify\\]$"
+    override:
+      material_name: "Glazed Sliding Window (W1 — tag-based, verify)"
+      category: "Doors & Windows"
+      spec: "W1 Aluminium/UPVC Window (~0.91m / 3'-0\"; tag-based, verify)"
+      is_material: true
+
+  - match:
+      block: "regex:^Window\\s*\\(W\\)\\s*\\[tag-based, verify\\]$"
+    override:
+      material_name: "Glazed Sliding Window (W — tag-based, verify)"
+      category: "Doors & Windows"
+      spec: "W Aluminium/UPVC Front Window (~2.13m / 7'-0\"; tag-based, verify)"
+      is_material: true
+
+  - match:
+      block: "regex:^Ventilator\\s*\\(V\\d*\\)\\s*\\[tag-based, verify\\]$"
+    override:
+      material_name: "Toilet Exhaust / Louvered Ventilator (V — tag-based, verify)"
+      category: "Doors & Windows"
+      spec: "V Aluminium Louvered Ventilator (~0.61m / 2'-0\"; tag-based, verify)"
+      is_material: true
+
+  - match:
       block: "regex:^Half-Brick Partition Wall"
     override:
-      material_name: "Brickwork Half-Brick Partition Wall (~115mm)"
+      material_name: "Brickwork Half-Brick Partition Wall (~115mm, partial)"
       category: "Masonry & Walls"
-      spec: "115mm / 125mm Clay Brick Wall (measured centreline)"
+      spec: "115mm / 125mm Clay Brick Wall (partial — measured centreline)"
+      is_material: true
+
+  - match:
+      block: "regex:^Full-Brick Masonry Wall.*thickness uncertain \\(avg 169mm\\)"
+    override:
+      material_name: "Brickwork Full-Brick Masonry Wall (~230mm, partial, thickness uncertain (avg 169mm))"
+      category: "Masonry & Walls"
+      spec: "230mm / 250mm Clay Brick Wall (partial — thickness uncertain (avg 169mm) from 3.33\" facade glazing pairs)"
       is_material: true
 
   - match:
       block: "regex:^Full-Brick Masonry Wall"
     override:
-      material_name: "Brickwork Full-Brick Masonry Wall (~230mm)"
+      material_name: "Brickwork Full-Brick Masonry Wall (~230mm, partial)"
       category: "Masonry & Walls"
-      spec: "230mm / 250mm Clay Brick Wall (measured centreline)"
+      spec: "230mm / 250mm Clay Brick Wall (partial — measured centreline)"
       is_material: true
