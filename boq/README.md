@@ -79,7 +79,7 @@ python main.py data/input/DD_GOSWAMI_31-01-2026_5494.dwg --step measure --reuse-
 # Stage 4: Classify unique items via overrides.yaml + local GPU LLM
 python main.py data/input/DD_GOSWAMI_31-01-2026_5494.dwg --step classify --reuse-dxf --skip-render
 
-# Stage 5: Price against data/rate_master.xlsx, export output/boq.xlsx & render marked PNGs
+# Stage 5: Price against data/rate_master.xlsx, export output/boq.xlsx (keeps existing marked PNGs when --skip-render is passed; omit --skip-render to refresh all marked PNGs)
 python main.py data/input/DD_GOSWAMI_31-01-2026_5494.dwg --step boq --reuse-dxf --skip-render
 
 # Standalone GPU LLM smoke test (VRAM check + single JSON item)
@@ -95,7 +95,7 @@ python -m pytest -v
 streamlit run app.py
 ```
 
-*(Note: `--step boq` automatically regenerates `output/measurements.json` and refreshes `output/marked/*.png` whenever rendering is enabled or any marked PNG is missing.)*
+*(Note: `--step boq` automatically regenerates `output/measurements.json` and `output/boq.xlsx`; passing `--skip-render` keeps existing `output/sheets/*.png` and existing `output/marked/*.png` files as-is and only renders missing marked PNGs, whereas omitting `--skip-render` refreshes all `output/marked/*.png` overlays.)*
 
 ---
 
@@ -104,7 +104,7 @@ streamlit run app.py
 All checks below were executed on `data/input/DD_GOSWAMI_31-01-2026_5494.dwg` after the final edits:
 
 ### 1. Automated Test Suite (`.\.venv\Scripts\python.exe -m pytest -v`)
-- **Result**: `18 passed in 10.78s` (`tests/test_pipeline.py`), covering `requirements.txt` CUDA index, Ceiling Light classification regression + retry/cache, unset `$INSUNITS` failure, config-driven `sheet_index.py`, end-to-end synthetic DXF (`MINSERT`, nested/mirrored, `*U` anonymous, legend exclusion, bulge length, area minus holes, overrides, brand priority, live Excel formulas), `measure_paired_wall_centerlines` (orthogonal/diagonal pairs, thickness bounds, `>= 3` stair/ramp exclusion), `measure_floor_areas` (border inset & `ANSI32`/`ANSI37` hatch exclusion, hole subtraction), `validate.py` pass + 5 failure mutations (including `mixed_unit_total_qty`), headless Streamlit `AppTest` across all 4 segmented views with zero PyArrow warnings, and end-to-end checks for tag-based `W`/`V` fallback, `block_aliases`, `partial` walls, `N/A (Mixed units)` total guard, `Assumed / Sample` labels, and `uncounted_block` reporting.
+- **Result**: `18 passed in 8.18s` (`tests/test_pipeline.py`), covering `requirements.txt` CUDA index, Ceiling Light classification regression + retry/cache, unset `$INSUNITS` failure, config-driven `sheet_index.py`, end-to-end synthetic DXF (`MINSERT`, nested/mirrored, `*U` anonymous, legend exclusion, bulge length, area minus holes, overrides, brand priority, live Excel formulas), `measure_paired_wall_centerlines` (orthogonal/diagonal pairs, thickness bounds, `>= 3` stair/ramp exclusion), `measure_floor_areas` (border inset & `ANSI32`/`ANSI37` hatch exclusion, hole subtraction), `validate.py` pass + 5 failure mutations (including `mixed_unit_total_qty`), headless Streamlit `AppTest` across all 4 segmented views with zero PyArrow warnings, and end-to-end checks for tag-based `W`/`V` fallback, `block_aliases`, `partial` walls, `N/A (Mixed units)` total guard, `Assumed / Sample` labels, and `uncounted_block` reporting.
 
 ### 2. Local GPU LLM Smoke Test (`.\.venv\Scripts\python.exe classify.py --test`)
 - **Commit Guard & Model**: `Qwen/Qwen3-4B` skipped cleanly on Windows (`5834 MiB free commit < 7200 MiB required`) -> loaded `Qwen/Qwen2.5-1.5B-Instruct` (`compute_dtype=float16`, `device=cuda:0 (NVIDIA GeForce GTX 1650)`).

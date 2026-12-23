@@ -327,6 +327,8 @@ extraction:
     min_door_width_in: 18.0
     max_door_width_in: 60.0
     min_room_dim_in: 30.0
+  # Duplicate overlapping identical/aliased insert tolerance (in drawing units / inches)
+  duplicate_overlap_tolerance_in: 1.0
   excluded_scopes:
     - name: "Reinforcement Steel (Rebar)"
       reason: "Excluded from current prototype scope (beam/slab rebar callouts require specialized BBS parser)"
@@ -358,8 +360,6 @@ geometry:
   wall_min_thickness_m: 0.09
   wall_max_thickness_m: 0.30
   wall_angle_tolerance_deg: 2.0
-  # Duplicate geometry tolerance (in meters)
-  duplicate_tolerance_m: 0.005
   # Default heights/thicknesses for volume calculation (empty until needed)
   heights_m: {}
 
