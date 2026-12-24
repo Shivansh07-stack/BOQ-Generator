@@ -1,4 +1,4 @@
-# EliteMindz
+# BOQ Generator
 
 Automated CAD (`.dwg` / `.dxf`) to Priced Bill of Quantities (`BOQ`) prototype built in Python with deterministic geometry measurement, local CUDA LLM classification, rate-master pricing, formula-driven Excel export, marked-up visual overlays, and a Streamlit review UI.
 
